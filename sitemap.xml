@@ -6,8 +6,7 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://spbt.pp.ua/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://spbt.pp.ua/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://spbt.pp.ua/"/>
-    <lastmod>2026-08-02</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-11-26</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -15,8 +14,7 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://spbt.pp.ua/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://spbt.pp.ua/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://spbt.pp.ua/"/>
-    <lastmod>2026-08-02</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -24,11 +22,15 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://spbt.pp.ua/sites/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://spbt.pp.ua/en/sites/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://spbt.pp.ua/sites/"/>
+    <lastmod>2026-11-26</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://spbt.pp.ua/en/sites/</loc>
     <xhtml:link rel="alternate" hreflang="uk" href="https://spbt.pp.ua/sites/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://spbt.pp.ua/en/sites/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://spbt.pp.ua/sites/"/>
+    <lastmod>2026-11-26</lastmod>
+    <priority>0.6</priority>
   </url>
 </urlset>

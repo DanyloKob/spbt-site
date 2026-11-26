@@ -11,6 +11,7 @@ export const ALLOWED_HOSTS = [
   'github.com',   /* the open-source SPBT_DB repo */
   'ftl.if.ua',    /* the lyceum site, launched November 2026 */
   'www.w3.org',   /* only if an inline SVG ever needs an explicit xmlns */
+  'schema.org',   /* JSON-LD @context namespace only; never fetched */
 ];
 
 /** The closed palette from the design spec — shared with the portfolio. */
