@@ -1,0 +1,27 @@
+# SPBT (Small Projects by Taiyo)
+
+> SPBT (Small Projects by Taiyo) is a small studio in Ukraine founded by the developer Taiyo Asano. We build Discord bots with web panels, websites end to end, back ends, interactive presentations, Unity games and Blender animation to order. The site shows what already runs in production and labels what is still in progress. It is available in Ukrainian and English.
+
+## What we do
+
+- Discord bots, with a web panel when needed: moderation, tickets, levels, music, private voice rooms, AI.
+- Websites end to end: layout, back end, domain, HTTPS, deployment; moving an old site to a new one.
+- Web panels and back ends: Node.js, a database, Discord sign-in, an API.
+- Presentations as a single HTML file that opens offline.
+- Blender animation and Unity game work; support after launch.
+
+## Projects
+
+- [TANO](https://tano.pp.ua/): a free Discord bot with a web panel, made by us. Case study: https://taiyo.is-a.dev/tano/
+- [SPBT_DB](https://github.com/DanyloKob/SPBT_DB): an open-source database for Node.js bots on a small VPS.
+- [Our websites](https://spbt.pp.ua/sites/): the Physics and Technology Lyceum site (ftl.if.ua), TANO, this site, the developer's portfolio and a class app.
+
+## Pages
+
+- [SPBT, Ukrainian](https://spbt.pp.ua/): what already works, what you can order, how ordering works.
+- [SPBT, English](https://spbt.pp.ua/en/): the same in English.
+- [Taiyo Asano, portfolio](https://taiyo.is-a.dev/): the developer's personal site.
+
+## Contact
+
+We name the timing and the price after a description of the job, before work starts. Write to us on [Discord](https://discord.com/invite/b8QpW8W6fR) or [Telegram](https://t.me/iamtaiyo); the email address is in the contact section of the site.
