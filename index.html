@@ -12,14 +12,14 @@
 <meta property="og:title" content="bytaiyo: Discord bots, websites, games and 3D, built to order">
 <meta property="og:description" content="Projects: tano, db_bytaiyo, school site, rugby site, group site.">
 <meta property="og:url" content="https://spbt.pp.ua/">
-<meta property="og:image" content="https://spbt.pp.ua/assets/img/og.png?v=b69e529f85">
+<meta property="og:image" content="https://spbt.pp.ua/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="bytaiyo: Discord bots, websites, games and 3D, built to order">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="bytaiyo: Discord bots, websites, games and 3D, built to order">
 <meta name="twitter:description" content="Projects: tano, db_bytaiyo, school site, rugby site, group site.">
-<meta name="twitter:image" content="https://spbt.pp.ua/assets/img/og.png?v=b69e529f85">
+<meta name="twitter:image" content="https://spbt.pp.ua/assets/img/og.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,7 +29,7 @@
   "alternateName": "SPBT",
   "url": "https://spbt.pp.ua/",
   "logo": "https://spbt.pp.ua/assets/img/favicon.svg",
-  "image": "https://spbt.pp.ua/assets/img/og.png?v=b69e529f85",
+  "image": "https://spbt.pp.ua/assets/img/og.png",
   "description": "Discord bots, websites, games and 3D, built to order",
   "founder": {
     "@type": "Person",
@@ -45,8 +45,8 @@
 <link rel="preload" href="/assets/unbounded-600-latin.22f9b928aa.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/manrope-500-latin.a30ddcd349.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Unbounded;font-weight:600;src:url(/assets/unbounded-600-latin.22f9b928aa.woff2) format('woff2')}
-@font-face{font-family:Manrope;font-weight:500;src:url(/assets/manrope-500-latin.a30ddcd349.woff2) format('woff2')}
+@font-face{font-family:Unbounded;font-weight:600;src:url(/assets/unbounded-600-latin.22f9b928aa.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Manrope;font-weight:500;src:url(/assets/manrope-500-latin.a30ddcd349.woff2) format('woff2');font-display:swap}
 :root{--night:#050807;--text:#e9f5ee;--soft:#b2cabd;--seam:#8df0b8;--line:rgba(170,235,200,.34);--ease:cubic-bezier(.2,.8,.2,1);--side:clamp(20px,5.2vw,88px)}
 *{box-sizing:border-box}
 html{background:var(--night);color:var(--text);scrollbar-color:#2f7a54 transparent;scrollbar-width:thin;-webkit-tap-highlight-color:transparent}
@@ -55,6 +55,20 @@ body{margin:0;font:500 17px/1.5 Manrope,sans-serif;overflow-x:clip}
 canvas{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;opacity:0;transition:opacity .6s var(--ease)}
 canvas.ready{opacity:1}
 canvas.swap{opacity:0;transition-duration:.17s}
+/* the first picture is plain text, there until the film has drawn its first frame. The numbers are those of
+   the drawn name (5-render.js, size and write), so it stays where it is when the film takes over */
+.first{position:absolute;inset:0 0 auto;height:100vh;height:100lvh;overflow:hidden;pointer-events:none;color:#ecf9f1;--x:5%;--name:min(18.5vh,13.5vw);--line:min(2.5vh,3.19vw);--base:min(79.8vh,calc(65vh + 10.8vw));transition:opacity .25s linear .55s,visibility 0s .8s}
+@supports (height:1lvh){.first{--name:min(18.5lvh,13.5vw);--line:min(2.5lvh,3.19vw);--base:min(79.8lvh,calc(65lvh + 10.8vw))}}
+.first>*{position:absolute;left:var(--x);top:0;white-space:nowrap;line-height:1}
+.first>*::before{content:"";display:inline-block;height:var(--base)}
+.first b{font:600 var(--name)/1 Unbounded,sans-serif}
+.first span{font-size:var(--line);color:rgba(236,249,241,.8)}
+.first span::before{height:calc(var(--base) + var(--name) * .22 + var(--line) * .92)}
+@media (max-aspect-ratio:9/10){
+  .first{--x:7%;--name:min(15vh,18.34vw);--line:min(2.1vh,3.61vw);--base:min(87vh,calc(75vh + 14.67vw))}
+  @supports (height:1lvh){.first{--name:min(15lvh,18.34vw);--line:min(2.1lvh,3.61vw);--base:min(87lvh,calc(75lvh + 14.67vw))}}
+}
+canvas.ready~main .first{opacity:0;visibility:hidden}
 a{color:inherit}
 :is(a,button,input,textarea,section):focus-visible,#visit.ring{outline:2px solid var(--seam);outline-offset:4px;border-radius:2px}
 section:focus{outline:none}
@@ -141,7 +155,7 @@ footer b{font-weight:inherit;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
 /* the narrowest phones: brand and menu need their own room */
 @media (max-width:359px){header{gap:12px;padding-inline:14px}header nav{gap:14px;font-size:15px}}
-.nogl canvas,.nogl #visit{display:none}
+.nogl canvas,.nogl #visit,.nogl .first{display:none}
 .nogl .brand{opacity:1;visibility:visible;transform:none}
 .nogl #film{padding:24vh var(--side) 16vh}
 .nogl .off{position:static;width:auto;height:auto;clip-path:none;white-space:normal;font-size:20px;line-height:2}
@@ -149,7 +163,7 @@ footer b{font-weight:inherit;white-space:nowrap}
 </style>
 <noscript><style>
 /* no script: the same plain page as without WebGL, and the address instead of the form */
-canvas,#visit,form{display:none}
+canvas,#visit,form,.first{display:none}
 .brand{opacity:1;visibility:visible;transform:none}
 header::before{opacity:1}
 #film{padding:24vh var(--side) 16vh}
@@ -168,6 +182,7 @@ h1.off{font:600 13vw/1.2 Unbounded,sans-serif}
 </header>
 <main>
   <div id="film">
+    <div class="first" aria-hidden="true"><b>bytaiyo</b><span>Discord bots, websites, games and 3D, built to order</span></div>
     <h1 class="off">bytaiyo</h1>
     <p class="off">Discord bots, websites, games and 3D, built to order</p>
     <ul class="off" id="projects"><li><a href="https://tano.pp.ua/">tano</a>: One Discord bot instead of five</li><li><a href="https://github.com/DanyloKob/SPBT_DB">db_bytaiyo</a>: A database that survived 100 crashes</li><li>one second: Coming soon: three more projects</li><li><a href="https://ftl.if.ua/">school site</a>: A lyceum site with 1.6 million visits</li><li><a href="https://if7g.pp.ua/">rugby site</a>: Its players made Ukraine’s junior team</li><li><a href="https://github.com/DanyloKob/class-group-site">group site</a>: A class app that settles whose turn it is</li></ul>
@@ -205,6 +220,18 @@ h1.off{font:600 13vw/1.2 Unbounded,sans-serif}
     </footer>
   </div>
 </main>
+<script>
+// The film may fail to start (an old browser, a broken driver, an error): then the page turns into the plain
+// one, the same as without WebGL. A script of its own, so that it also catches a main script that does not parse.
+{
+  const canvas = document.querySelector('canvas'), up = () => canvas.classList.contains('ready');
+  window.plain = () => { window.filmOff = true; document.documentElement.classList.add('nogl'); document.querySelector('#film').style.height = ''; };
+  // only errors of this page: one thrown by a browser extension must not take the film away
+  addEventListener('error', e => { if (!up() && (e.filename || '').split('#')[0] === location.href.split('#')[0]) plain(); });
+  // and if after 12 s in front of the visitor there is still no frame
+  let seen = 0; const watch = setInterval(() => { if (up() || window.filmOff) clearInterval(watch); else if (!document.hidden && ++seen >= 24) plain(); }, 500);
+}
+</script>
 <script>
 const PHOTOS = {"tano-5":"/assets/tano-5.45ec3ded82.webp","tano-1":"/assets/tano-1.274f98d98c.webp","tano-2":"/assets/tano-2.2e71c54b96.webp","tano-3":"/assets/tano-3.088d9aebcb.webp","tano-4":"/assets/tano-4.d885792d2e.webp","db-1":"/assets/db-1.00f436572a.webp","db-2":"/assets/db-2.287e4a7ed0.webp","db-3":"/assets/db-3.c67b774516.webp","school-1":"/assets/school-1.a775f6753d.webp","school-2":"/assets/school-2.6a9f7017e1.webp","school-3":"/assets/school-3.05bbd431eb.webp","rugby-3":"/assets/rugby-3.aaeb82075b.webp","rugby-1":"/assets/rugby-1.a51f2062e3.webp","rugby-2":"/assets/rugby-2.8c6bd73afa.webp","group-1":"/assets/group-1.a344eb3db3.webp","group-2":"/assets/group-2.2d5ae51551.webp","group-3":"/assets/group-3.32f80466a0.webp","etch-taiyo":"/assets/etch-taiyo.55495cbabd.webp"};
 // ─────────────────────────────────────────────────────────────
@@ -511,6 +538,20 @@ bool open(vec2 p, int i){
   return K[i]<2.5 ? length(p-uHit.xy)*w<uCrack.x : length(p-uHit.zw)*w<uCrack.y;
 }`;
 
+// The scratched drawing. On the first sheet it lies in the glass itself (sheet
+// coordinates): it cracks with the sheet and every shard carries its part away.
+const GLSL_ETCH = `
+uniform vec4 uCut;                          // on the first sheet: middle x, y, size, strength
+const vec3 INK=vec3(.80,.92,.86);
+float scratch(vec2 u, vec2 gx, vec2 gy, vec2 g){   // u: place in the drawing, g: the same in pixels, for the grain
+  if(u.x<0.||u.x>1.||u.y<0.||u.y>1.) return 0.;
+  float ink=textureGrad(uPics,vec3(u,0.),gx,gy).r; if(ink<=.01) return 0.;
+  vec2 sp=vec2(g.x*.83-g.y*.56,g.x*.56+g.y*.83);   // grain: the point of the needle skips
+  float gr=hash(floor(sp*vec2(.11,.9))), gr2=hash(floor(sp*vec2(.55,.55))+7.);
+  return min(1.,min(1.,ink*1.5)*(.55+.65*gr)*(.60+.40*step(.20,gr2)));
+}
+float cut(vec2 p, vec2 gx, vec2 gy){ vec2 f=vec2(1,-1)/uCut.z; return scratch((p-uCut.xy)*f+.5,gx*f,gy*f,p/uUnit*95.); }`;
+
 const VS_PIECE = `#version 300 es
 precision highp float; precision highp int;
 layout(location=0) in vec4 aP; uniform mat4 uVP; uniform vec3 uPos, uC; uniform vec4 uQ; uniform vec2 uSize;
@@ -530,6 +571,7 @@ uniform float uSolid, uJoin, uBlank, uLit;  // how solid the print is, how visib
                                             // and how much light of its own it has (none while it is still part of the pane)
 uniform float uWall;                        // a fresh crack: 0 = a hairline, 1 = the gap has opened and shows its walls
 ${GLSL_COMMON}
+${GLSL_ETCH}
 ${GLSL_BEHIND}
 ${GLSL_PIECE}
 vec4 one(float lay, vec4 r, vec2 q, vec2 gx, vec2 gy){
@@ -578,6 +620,7 @@ void main(){
     float sheen=smoothstep(.34,.0,abs(band-.15))+.55*smoothstep(.07,.0,abs(band+.42));
     col+=vec3(.30,.70,.50)*sheen*(.050+.050*uBlank)*(1.-.85*pa)*uLit;
     if(uBack>0.&&pa<.9){ vec2 s=(gl_FragCoord.xy-.5*uRes)/uRes.y; col+=strips(s+g.xy*.09+vec2(.022,-.014))*.6*(1.-pa)*uLit; }
+    if(uCut.w>0.) col+=INK*cut(vO.xy,gx,gy)*(.13+.12*sheen)*uCut.w*(1.-pa);
     float w=.0034*uUnit+px*.55, line=max(exp(-eo/w),exp(-min(e,ec)/w)*uJoin);    // every edge catches a hair of light
     float lit=pow(clamp(dot(turn(uQ,g),normalize(vec3(-.5,.7,.5))),0.,1.),2.);
     col+=vec3(.62,1.,.80)*line*(.30+.60*lit)*mix(1.,.7,pa);
@@ -596,8 +639,8 @@ in vec3 vO, vW; flat in int vF; out vec4 o;
 uniform sampler2DArray uPics;
 uniform vec2 uHalfWH; uniform float uS, uUnit, uBand, uMark; uniform vec3 uEtch;   // etching: centre and size in screen heights
 ${GLSL_COMMON}
+${GLSL_ETCH}
 ${GLSL_BEHIND}
-float scratch(vec2 u){ return (u.x<0.||u.x>1.||u.y<0.||u.y>1.)?0.:texture(uPics,vec3(u,0.)).r; }
 void main(){
   if(vF!=0) discard;                                // only the face that looks at us
   vec2 s=(gl_FragCoord.xy-.5*uRes)/uRes.y, edge=uHalfWH-abs(vO.xy);
@@ -610,15 +653,10 @@ void main(){
   float x=s.x*.80+s.y*.60-uBand;                                        // one quiet reflection
   float shine=smoothstep(.16,.0,abs(x))+.6*smoothstep(.030,.0,abs(x-.24));
   c+=vec3(.20,.62,.42)*shine*.052;
+  if(uCut.w>0.) c+=INK*cut(vO.xy,dFdx(vO.xy),dFdy(vO.xy))*(.13+.13*clamp(shine,0.,1.))*uCut.w;
   if(uMark>0.){
-    vec2 u=vec2(s.x-uEtch.x,uEtch.y-s.y)/uEtch.z+.5;
-    float ink=scratch(u);
-    if(ink>.01){
-      vec2 sp=vec2(s.x*.83-s.y*.56,s.x*.56+s.y*.83)*uRes.y;             // grain: the point of the needle skips
-      float gr=hash(floor(sp*vec2(.11,.9))), gr2=hash(floor(sp*vec2(.55,.55))+7.);
-      float a=min(1.,ink*1.5)*(.55+.65*gr)*(.60+.40*step(.20,gr2));
-      c+=vec3(.80,.92,.86)*min(a,1.)*(.085+.13*clamp(shine,0.,1.))*uMark;
-    }
+    vec2 u=vec2(s.x-uEtch.x,uEtch.y-s.y)/uEtch.z+.5, one=vec2(1./(uRes.y*uEtch.z),0);
+    c+=INK*scratch(u,one.xy,one.yx,s*uRes.y)*(.085+.13*clamp(shine,0.,1.))*uMark;
   }
   c=mix(c,vec3(.075,.480,.295),exp(-e/(.030*uUnit))*.55*(1.-uMark));        // the green edge of the shards, until it becomes the page
   float line=exp(-e/(.0032*uUnit+px*.6)), inner=exp(-abs(e-bw)/(.0016*uUnit+px*.6));
@@ -872,7 +910,7 @@ function direct(F, T, t, aspect, calm, size) {
   if (!opened || healed) {
     const vh = HALF * F.distH, edge = phone ? .017 * vh : .062 * vh, s = healed ? smooth(pane) : 0, fit = [(vh * aspect - edge) * 2 / F.w, (vh - edge) * 2 / F.h];
     const k = [mix(1, fit[0], s), mix(1, fit[1], s)];
-    Object.assign(F.sheet, { pos: sheetP, q: sheetQ, scale: k, settled: healed ? s : 1 - smooth(b('rest')), mark: healed ? s : 0, crack: 0, crack2: 0 }); show.push(F.sheet);
+    Object.assign(F.sheet, { pos: sheetP, q: sheetQ, scale: k, settled: healed ? s : 1 - smooth(b('rest')), mark: healed ? s : 0, ink: healed ? 0 : 1, crack: 0, crack2: 0 }); show.push(F.sheet);
   }
 
   const fly = (p, m, o, q, from, tau, reach) => {                          // thrown from its place in the solid it was cut from
@@ -882,7 +920,7 @@ function direct(F, T, t, aspect, calm, size) {
   const zero = [0, 0, 0], glow1 = opened && go[0] < .5 ? Math.sin(Math.PI * clamp(hit * .9 + .08)) * (1 - burst) * .8 : 0;
 
   if (opened && go[0] < .9) for (const p of F.chips) {
-    const tau = burst * .55 + go[0] * 3; Object.assign(p, fly(p, p.m1, sheetP, sheetQ, zero, tau, 1.6 * U), { crack: crack1, crack2: 0, layA: -1, layB: -1, mix: 0, dim: 1, glow: glow1, lit: burst, fade: 1 }); show.push(p);
+    const tau = burst * .55 + go[0] * 3; Object.assign(p, fly(p, p.m1, sheetP, sheetQ, zero, tau, 1.6 * U), { crack: crack1, crack2: 0, layA: -1, layB: -1, mix: 0, dim: 1, glow: glow1, lit: burst, ink: 1 - smooth(go[0] / .5), fade: 1 }); show.push(p);
   }
 
   F.projects.forEach((P, i) => {
@@ -896,7 +934,7 @@ function direct(F, T, t, aspect, calm, size) {
       const bend = Math.sin(Math.PI * L), to = [S[0] + Math.sin(t * .37 + i * 2) * drift + Math.cos(side) * ahead * HALF * aspect * .46, S[1] + Math.cos(t * .33 + i * 1.7) * drift + Math.sin(side) * ahead * HALF * .48, S[2]];
       const pos = v3.lerp(a.pos, to, L); pos[0] += Math.cos(i * 2.4) * bend * 1.3 * U; pos[1] += Math.sin(i * 2.4) * bend * .9 * U;
       const spin = quat.axis(c.m1.ax, Math.sin(Math.PI * L) * .8);
-      Object.assign(c, { pos: v3.lerp(pos, S, smooth((x - .7) / .3)), q: quat.slerp(quat.mul(quat.slerp(a.q, wait, L), spin), face, turn), crack: burst > 0 ? 99 : crack1, crack2: 0, layA: -1, layB: c.blank ? -1 : P.first, rb: c.rect, firm: .15 + .55 * turn, lit: burst, hit2: hit, mix: smooth((L - .04) / .5), dim: 1, glow: glow1, fade: x >= 1 ? 1 : 1 - quiet });
+      Object.assign(c, { pos: v3.lerp(pos, S, smooth((x - .7) / .3)), q: quat.slerp(quat.mul(quat.slerp(a.q, wait, L), spin), face, turn), crack: burst > 0 ? 99 : crack1, crack2: 0, layA: -1, layB: c.blank ? -1 : P.first, rb: c.rect, firm: .15 + .55 * turn, lit: burst, hit2: hit, mix: smooth((L - .04) / .5), dim: 1, glow: glow1, ink: 1 - smooth((L - .10) / .55), fade: x >= 1 ? 1 : 1 - quiet });
       if (seen) show.push(c);
     }
     names[i] = { i, o: null, in: 0, out: 0 };
@@ -954,7 +992,7 @@ const outSoft = t => 1 - Math.pow(1 - clamp(t), 2.2);
 (() => {
   const canvas = document.querySelector('canvas'), film_ = document.querySelector('#film'), root = document.documentElement;
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, depth: false, powerPreference: 'default' });
-  if (!gl) { root.classList.add('nogl'); return; }
+  if (!gl) { plain(); return; }
   const Q = new URLSearchParams(location.search), debug = Q.has('debug'), calm = matchMedia('(prefers-reduced-motion: reduce)');
 
   const program = (vs, fs) => {
@@ -970,11 +1008,12 @@ const outSoft = t => 1 - Math.pow(1 - clamp(t), 2.2);
     pNight = program(VS_FULL, FS_NIGHT); pPiece = program(VS_PIECE, FS_PIECE); pText = program(VS_TEXT, FS_TEXT); pDust = program(VS_DUST, FS_DUST); pPane = program(VS_PIECE, FS_PANE);
     aniso = gl.getExtension('EXT_texture_filter_anisotropic'); empty = gl.createVertexArray();
   }
-  programs();
+  // a program that does not compile or link: the plain page, and the rest of this script (the form) still runs
+  try { programs(); } catch (e) { console.error(e); plain(); return; }
 
   // ── names: how big, and the crumbs they are made of
   const pen = document.createElement('canvas').getContext('2d'), WORDS = [...PROJECTS, WORD];
-  const wide = (s, font) => { pen.font = font; return pen.measureText(s).width / 100; };
+  const wide = (s, font) => { pen.font = font + ',sans-serif'; return pen.measureText(s).width / 100; };
   let widths = null;
   const size = (i, aspect) => {                                            // in half-screens of height
     const hero = i === N, [a, b] = widths[i], ph = phone, room = ph ? 1.74 * aspect : hero ? 1.28 * aspect : .98 * aspect;
@@ -990,7 +1029,7 @@ const outSoft = t => 1 - Math.pow(1 - clamp(t), 2.2);
     labels.forEach(l => { gl.deleteVertexArray(l.vao); l.b.forEach(b => gl.deleteBuffer(b)); });
     labels = WORDS.map((p, i) => {
       const s = size(i, aspect), f = Math.min(200, 1980 / widths[i][0]), lf = Math.min(72, 1980 / widths[i][1]), y0 = i * ROW, base = y0 + 12 + .80 * f, ly = y0 + 352 - .34 * lf;
-      x.font = `600 ${f}px Unbounded`; x.fillText(p.name, 20, base); x.font = `500 ${lf}px Manrope`; x.fillText(p.line, 20, ly);
+      x.font = `600 ${f}px Unbounded,sans-serif`; x.fillText(p.name, 20, base); x.font = `500 ${lf}px Manrope,sans-serif`; x.fillText(p.line, 20, ly);
       const ink = x.getImageData(0, y0, TW, 246).data, has = (a, b, c_, d) => { for (let yy = Math.max(0, b | 0); yy < Math.min(245, d); yy += 3) for (let xx = Math.max(0, a | 0); xx < Math.min(TW - 1, c_); xx += 3) if (ink[(yy * TW + xx) * 4] > 20) return true; return false; };
       const cell = i === N ? .13 : .155, nx = Math.ceil(widths[i][0] / cell) + 1, ny = Math.ceil(1.12 / cell), P = [], S = [], V = [], G = [];
       for (let b = 0; b <= ny; b++) for (let a = 0; a <= nx; a++) G.push([(a - .3 + (R() - .5) * .62) * cell, Math.max(-.34, .82 - (b + (a > 0 && a < nx && b > 0 && b < ny ? (R() - .5) * .62 : 0)) * cell)]);
@@ -1030,7 +1069,7 @@ const outSoft = t => 1 - Math.pow(1 - clamp(t), 2.2);
   }
 
   // ── photos: one stack of square pictures; they come in one by one, nearest project first
-  let pics = null, side = 0, shown = 0;
+  let pics = null, side = 0, shown = 0, etched = 0;   // etched: when the drawing arrived, it comes up softly
   function photos() {
     const names = PROJECTS.flatMap(p => p.photos), s = phone ? 512 : 768; if (pics && s === side) return; if (pics) gl.deleteTexture(pics); side = s; const mine = pics = gl.createTexture();
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, pics); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, Math.floor(Math.log2(s)) + 1, gl.RGBA8, s, s, names.length + 1);
@@ -1040,7 +1079,7 @@ const outSoft = t => 1 - Math.pow(1 - clamp(t), 2.2);
     const put = layer => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, pics); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, layer, s, s, 1, gl.RGBA, gl.UNSIGNED_BYTE, box); };
     const etch = async () => {       // layer 0: the scratch mask of the last pane (white lines on black)
       x.fillStyle = '#000'; x.fillRect(0, 0, s, s); const im = new Image(); im.src = PHOTOS['etch-taiyo']; try { await im.decode(); if (pics !== mine) return; x.drawImage(im, 0, 0, s, s); } catch (e) { /* the pane stays unscratched */ }
-      put(0); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); dirty = true;
+      put(0); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); etched = etched || performance.now() / 1000; dirty = true;
     };
     const next = async i => {
       if (i >= names.length || pics !== mine) return; if (names[i] === 'clear') return next(i + 1); const im = new Image(); im.src = PHOTOS[names[i]]; try { await im.decode(); } catch (e) { return next(i + 1); } if (pics !== mine) return;
@@ -1081,12 +1120,13 @@ const outSoft = t => 1 - Math.pow(1 - clamp(t), 2.2);
     };
     const words = s.names.filter(n => n && n.o && n.in > 0 && n.out < 1).sort((a, b) => a.o[2] - b.o[2]);
     const write_ = n => { use(pText); const x = pText.u, l = labels[n.i]; gl.uniform3fv(x.uO, n.o); gl.uniform3fv(x.uFrom, n.from); gl.uniform4f(x.uK, n.in, n.out, n.em, t); gl.uniform4f(x.uWay, ...n.way, l.w); gl.bindVertexArray(l.vao); gl.drawArrays(gl.TRIANGLES, 0, l.n); };
-    let w = 0;
+    let w = 0; const opening = T.y < T.at.hit0[0] && etched > 0, up = calm.matches ? 1 : smooth((performance.now() / 1000 - etched) / .9);
     for (const p of list) {
       // only what has come well in front of a name is painted over it
       while (w < words.length && !p.scale && p.pos[2] > words[w].o[2] + .45 * U) write_(words[w++]);
-      const pane = p === F.sheet; use(pane ? pPane : pPiece); const u = now.u, k = p.scale || [1, 1];
+      const pane = p === F.sheet; use(pane ? pPane : pPiece); const u = now.u, k = p.scale || [1, 1], cut = phone ? [0, .42, 2.5] : [1.45, -.12, 4.7];
       gl.uniform3fv(u.uPos, p.pos); gl.uniform3fv(u.uC, p.c); gl.uniform4fv(u.uQ, p.q); gl.uniform2f(u.uSize, k[0], k[1]);
+      gl.uniform4f(u.uCut, ...cut, opening ? (p.ink || 0) * up : 0);           // the drawing on the first sheet and on the shards it breaks into
       if (pane) {                    // the whole sheet: a clear pane, with the etching once it has become the page
         gl.uniform2f(u.uHalfWH, F.w / 2 * k[0], F.h / 2 * k[1]); gl.uniform1f(u.uS, p.settled); gl.uniform1f(u.uMark, p.mark);
         gl.uniform3f(u.uEtch, phone ? .24 * aspect : .26 * aspect, phone ? -.06 : -.05, phone ? 1.12 * aspect : .84);
@@ -1114,7 +1154,7 @@ const outSoft = t => 1 - Math.pow(1 - clamp(t), 2.2);
   const measureFilm = h => { T.layout(h, canvas.clientWidth / h < .9); film_.style.height = T.total + innerHeight * .58 + 'px'; };
   measureFilm(canvas.clientHeight);       // at once, not after the fonts: the page has its full length from the start
   function layout() {
-    if (lost) return;
+    if (lost || window.filmOff) return;
     const w = canvas.clientWidth, h = canvas.clientHeight, isPhone = w / h < .9, was = aspect; aspect = w / h;
     if (isPhone !== phone) { upload(isPhone); photos(); write(); } else if (Math.abs(was - aspect) > .001) write();
     if (h !== vh || F.top === .82) { vh = h; measureFilm(vh); const top = Math.min(.82, .97 - 2 * 66 / h); if (F.top !== top) { F.top = top; F.fit = 0; } }
@@ -1183,7 +1223,7 @@ const outSoft = t => 1 - Math.pow(1 - clamp(t), 2.2);
 
   let giveUp = 0;
   canvas.addEventListener('webglcontextlost', e => {
-    e.preventDefault(); lost = true; pics = null; visit.classList.remove('on');
+    e.preventDefault(); lost = true; pics = null; if (first) first = undefined;   // the fence died with the context visit.classList.remove('on');
     giveUp = setTimeout(() => { const was = kept; root.classList.add('nogl'); film_.style.height = ''; go_(was && was[0][0] === '#' ? place(was) : 0); }, 4000);
   });
   canvas.addEventListener('webglcontextrestored', () => {
@@ -1196,7 +1236,9 @@ const outSoft = t => 1 - Math.pow(1 - clamp(t), 2.2);
 
   function frame(now) {
     requestAnimationFrame(frame);
-    if (lost) return;
+    if (lost || window.filmOff) return;
+    // the canvas comes up only when the graphics card has really finished a frame; until then the plain words stay
+    if (first && gl.getSyncParameter(first, gl.SYNC_STATUS) === gl.SIGNALED) { gl.deleteSync(first); first = null; canvas.classList.add('ready'); }
     const dt = Math.min(.1, (now - prev) / 1000 || .016); prev = now; const y = clamp(scrollY, 0, T.total), was = T.y;
     root.classList.toggle('inside', scrollY > vh * .12); root.classList.toggle('past', scrollY > T.total);
     if (calm.matches) {            // reduced motion: calm stills that cross-fade, no flying glass
@@ -1212,14 +1254,28 @@ const outSoft = t => 1 - Math.pow(1 - clamp(t), 2.2);
     // nothing to do: below the glass the canvas sleeps, and while you read it draws every second frame
     const asleep = calm.matches || T.y >= T.total; odd ^= 1; if (!dirty && (asleep || (now - moved > 400 && odd))) return;
     dirty = shown < F.layers - 1; draw(now / 1000);
+    if (first === undefined) { first = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); }
     if (now - moved < 200) { if (dt > .022) slow++; else fast++; if (slow + fast > 40) { if (slow > 20 && scale > .6) { scale *= .85; layout(); } slow = fast = 0; } }
     if (info) info.textContent = `${T.name()}  ${(T.y / vh * 100).toFixed(0)}%  ${W}×${H}  ${(1 / dt).toFixed(0)} fps`;
   }
 
-  Promise.all([document.fonts.load('600 100px Unbounded', 'abc'), document.fonts.load('500 100px Manrope', 'abc')]).then(() => {
-    widths = WORDS.map(p => [wide(p.name, '600 100px Unbounded'), wide(p.line, '500 100px Manrope')]); layout(); T.y = clamp(scrollY, 0, T.total); requestAnimationFrame(frame); canvas.classList.add('ready');
+  // The film needs the two fonts for its names, but it never waits for ever: a font that fails or does not
+  // arrive in 4 s is replaced by the system one, and the names are made again if it turns up later.
+  let first, began = false;             // first: the fence behind the first frame (null once it has passed)
+  const measure = () => { widths = WORDS.map(p => [wide(p.name, '600 100px Unbounded'), wide(p.line, '500 100px Manrope')]); };
+  const start = () => {
+    if (began || window.filmOff) return; began = true;
+    try { measure(); layout(); } catch (e) { console.error(e); plain(); return; }
+    T.y = clamp(scrollY, 0, T.total); requestAnimationFrame(frame);
     // after the load event, so the browser's own jump to a #fragment is over
     const come = () => setTimeout(arrive); if (document.readyState === 'complete') come(); else addEventListener('load', come, { once: true });
+  };
+  const fonts = Promise.allSettled([document.fonts.load('600 100px Unbounded', 'abc'), document.fonts.load('500 100px Manrope', 'abc')]);
+  const patience = setTimeout(start, 4000);
+  fonts.then(() => {
+    clearTimeout(patience);
+    if (!began) return start();
+    if (!lost && !window.filmOff && F) { measure(); write(); dirty = true; }
   });
   if (debug) window.film = { probe: i => {
     const n = scene.names[i], P = F.projects[i], l = labels[i], b = size(i, aspect); if (!n || !n.o) return null;
