@@ -1,27 +1,29 @@
-# SPBT (Small Projects by Taiyo)
+# bytaiyo
 
-> SPBT (Small Projects by Taiyo) is a small studio in Ukraine founded by the developer Taiyo Asano. We build Discord bots with web panels, websites end to end, back ends, interactive presentations, Unity games and Blender animation to order. The site shows what already runs in production and labels what is still in progress. It is available in Ukrainian and English.
-
-## What we do
-
-- Discord bots, with a web panel when needed: moderation, tickets, levels, music, private voice rooms, AI.
-- Websites end to end: layout, back end, domain, HTTPS, deployment; moving an old site to a new one.
-- Web panels and back ends: Node.js, a database, Discord sign-in, an API.
-- Presentations as a single HTML file that opens offline.
-- Blender animation and Unity game work; support after launch.
+> bytaiyo (formerly SPBT): Discord bots, websites, games and 3D, built to order. One page in English: https://spbt.pp.ua/
 
 ## Projects
 
-- [TANO](https://tano.pp.ua/): a free Discord bot with a web panel, made by us. Case study: https://taiyo.is-a.dev/tano/
-- [SPBT_DB](https://github.com/DanyloKob/SPBT_DB): an open-source database for Node.js bots on a small VPS.
-- [Our websites](https://spbt.pp.ua/sites/): the Physics and Technology Lyceum site (ftl.if.ua), TANO, this site, the developer's portfolio and a class app.
+- [tano](https://tano.pp.ua/): One Discord bot instead of five
+- [db_bytaiyo](https://github.com/DanyloKob/SPBT_DB): A database that survived 100 crashes
+- [school site](https://ftl.if.ua/): A lyceum site with 1.6 million visits
+- [rugby site](https://if7g.pp.ua/): Its players made Ukraine’s junior team
+- [group site](https://github.com/DanyloKob/class-group-site): A class app that settles whose turn it is
 
-## Pages
+Three more projects are coming soon.
 
-- [SPBT, Ukrainian](https://spbt.pp.ua/): what already works, what you can order, how ordering works.
-- [SPBT, English](https://spbt.pp.ua/en/): the same in English.
-- [Taiyo Asano, portfolio](https://taiyo.is-a.dev/): the developer's personal site.
+## What it costs
+
+A guide, not an invoice. You get the exact figure before we start.
+
+- Site, deck or 3D model: $1-5. An ordinary site takes 4-7 days. A deck or a light model takes 2-5.
+- Site with a panel: $50-100. Sign-in, a database and an admin area.
+- Bot, game or animation: by scope. A bot or the base of a Unity game takes up to a month.
+- Support after launch: $10-50 a month. Server, domain and fixes. A light site is $10-20, a large one is $50.
 
 ## Contact
 
-We name the timing and the price after a description of the job, before work starts. Write to us on [Discord](https://discord.com/invite/b8QpW8W6fR) or [Telegram](https://t.me/iamtaiyo); the email address is in the contact section of the site.
+- [Discord](https://discord.com/users/1081494299205705738)
+- [Discord server](https://discord.com/invite/b8QpW8W6fR)
+- [Telegram](https://t.me/iamtaiyo)
+- Email and a request form: https://spbt.pp.ua/#contact

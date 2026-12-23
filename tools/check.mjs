@@ -1,112 +1,54 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 /** Hosts the site is allowed to point at. Anything else is a bug. */
 export const ALLOWED_HOSTS = [
-  'discord.com',
-  't.me',
-  'tano.pp.ua',
-  'taiyo.is-a.dev',
-  'spbt.pp.ua',
-  'github.com',   /* the open-source SPBT_DB repo */
-  'ftl.if.ua',    /* the lyceum site, launched November 2026 */
-  'www.w3.org',   /* only if an inline SVG ever needs an explicit xmlns */
+  'spbt.pp.ua', 'tano.pp.ua', 'ftl.if.ua', 'if7g.pp.ua', 'taiyo.is-a.dev',
+  'github.com', 'discord.com', 't.me',
+  'www.w3.org',   /* inline SVG xmlns */
   'schema.org',   /* JSON-LD @context namespace only; never fetched */
 ];
 
-/** The closed palette from the design spec — shared with the portfolio. */
-export const PALETTE = [
-  '#050807',
-  '#07110C',
-  '#E8F2EC',
-  '#8FA398',
-  '#57C75C',
-  '#6EE787',
-];
+/** Not pages of the site. */
+const SKIP = new Set(['.git', 'node_modules', 'docs', 'tools', 'scratch']);
 
-/** Не сторінки сайту: службові теки й чернетки. */
-const SKIP = new Set(['.git', 'node_modules', 'docs', 'tools', 'scratch', '.superpowers']);
-
-export function htmlFiles(root, dir = root, out = []) {
+export function files(root, dir = root, out = []) {
   for (const name of readdirSync(dir)) {
     if (SKIP.has(name)) continue;
     const full = join(dir, name);
-    if (statSync(full).isDirectory()) htmlFiles(root, full, out);
-    else if (name.endsWith('.html')) out.push(relative(root, full).split(sep).join('/'));
+    if (statSync(full).isDirectory()) files(root, full, out);
+    else out.push(relative(root, full).split(sep).join('/'));
   }
   return out;
 }
 
-export function readHtml(file, root) {
-  return readFileSync(join(root, file), 'utf8');
-}
+export const read = (root, file) => readFileSync(join(root, file), 'utf8');
 
-/** Every file that ships and could carry a URL: pages plus CSS and JS.
-    Checking only the HTML was a real hole — a background-image in spbt.css or a
-    window.open in site.js could point anywhere, including at the lyceum site
-    that must not be linked yet, and the suite would have stayed green. */
-export function sourceFiles(root) {
-  const out = htmlFiles(root);
-  for (const dir of ['assets/css', 'assets/js']) {
-    for (const name of readdirSync(join(root, dir))) {
-      if (/\.(css|js|mjs)$/.test(name)) out.push(`${dir}/${name}`);
-    }
+/** Absolute http(s) URLs anywhere in a file, script included. */
+export const urlsIn = (text) => [...text.matchAll(/https?:\/\/[^\s"'`()<>,;\]\\]+/gi)].map((m) => m[0]);
+
+/** Every /assets/… path a page names, in an attribute, in CSS url() or in the script. */
+export const assetRefs = (text) => [...text.replaceAll('https://spbt.pp.ua/', '"/').matchAll(/(?<![\w.])\/assets\/[\w./-]+\.\w+/g)].map((m) => m[0]);
+
+/** The brand is written without a domain ending until that domain is bought. Spelled in
+    two parts because this file is served too. */
+export const UNBOUGHT = new RegExp(['bytaiyo', 'dev'].join('\\.'), 'i');
+
+/** Every file Pages serves (tools/ and README.md too) that names the unbought domain. */
+export function namingUnbought(root, dir = root, out = []) {
+  for (const name of readdirSync(dir)) {
+    if (name === '.git' || name === 'node_modules') continue;
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) namingUnbought(root, full, out);
+    else if (!/\.(png|webp|woff2)$/.test(name) && UNBOUGHT.test(readFileSync(full, 'utf8'))) out.push(relative(root, full).split(sep).join('/'));
   }
   return out;
 }
 
-export function readSource(file, root) {
-  return readFileSync(join(root, file), 'utf8');
-}
-
-/** Absolute http(s) URLs anywhere in a file, not just in href/src/content. */
-export function urlsIn(text) {
-  return [...text.matchAll(/https?:\/\/[^\s"'()<>,;]+/gi)].map((m) => m[0]);
-}
-
-const REF = /(?:href|src|content)\s*=\s*"([^"]+)"/g;
-
-function refs(html) {
-  return [...html.matchAll(REF)].map((m) => m[1]);
-}
-
-/** Root-absolute site paths, with hash and query stripped. */
-export function localRefs(html) {
-  return refs(html)
-    .filter((r) => r.startsWith('/') && !r.startsWith('//'))
-    .map((r) => r.split('#')[0].split('?')[0])
-    .filter(Boolean);
-}
-
-export function externalRefs(html) {
-  return refs(html).filter((r) => /^https?:\/\//i.test(r));
-}
-
-/** In-page anchors (`#id`), which must resolve to an element on the same page.
-    Reads `href` alone, unlike the helpers above: `refs()` also collects
-    `content`, and `<meta name="theme-color" content="#050807">` is a colour,
-    not a link. */
-export function hashRefs(html) {
-  return [...html.matchAll(/href\s*=\s*"#([^"]+)"/g)].map((m) => m[1]);
-}
-
-export function ids(html) {
-  return [...html.matchAll(/\sid\s*=\s*"([^"]+)"/g)].map((m) => m[1]);
-}
-
-export function cssDeclaredVars(css) {
-  return [...css.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]);
-}
-
-export function cssUsedVars(css) {
-  return [...css.matchAll(/var\(\s*(--[\w-]+)/g)].map((m) => m[1]);
-}
-
-export function hexLiterals(css) {
-  return [...css.matchAll(/#[0-9a-fA-F]{3,8}\b/g)].map((m) => m[0].toUpperCase());
-}
-
-/** How many times a class appears as a whole word in a class attribute. */
-export function countClass(html, cls) {
-  return [...html.matchAll(new RegExp(`class="[^"]*\\b${cls}\\b`, 'g'))].length;
+// node tools/check.mjs → fails if a published file names it
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const bad = namingUnbought(fileURLToPath(new URL('..', import.meta.url)));
+  if (bad.length) { console.error(`the unbought domain is named in: ${bad.join(', ')}`); process.exit(1); }
+  console.log('ok');
 }
