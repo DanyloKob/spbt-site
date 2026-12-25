@@ -85,6 +85,10 @@ header nav a{text-decoration:underline;text-decoration-color:transparent;text-de
 #visit{position:fixed;z-index:2;left:0;top:0;padding:10px 0;font-size:17px;line-height:24px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:var(--line);opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility 0s .25s}
 #visit.on{opacity:1;visibility:visible;transition-delay:0s}
 @media (hover:hover){#visit:hover{text-decoration-color:var(--seam)}}
+#facts{position:fixed;z-index:2;left:0;top:0;margin:0;padding:0;list-style:none;font-size:16px;line-height:24px;color:var(--text);white-space:nowrap;pointer-events:none;text-shadow:0 0 8px var(--night),0 0 3px var(--night);opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility 0s .25s}
+#facts.on{opacity:1;visibility:visible;transition-delay:0s}
+#facts li.cap{position:absolute;left:0;top:0;width:max-content;max-width:calc(100vw - 48px);white-space:normal;font-size:18px;text-wrap:balance}
+@media (max-width:600px){#facts li.cap{font-size:17px}}
 .page{position:relative;z-index:1;padding:0 var(--side)}
 .page>*{max-width:1280px;margin-inline:auto}
 h2{margin:0;font:600 clamp(32px,5.4vw,76px)/1.04 Unbounded,sans-serif;letter-spacing:-.02em;text-wrap:balance}
@@ -107,6 +111,44 @@ h2{margin:0;font:600 clamp(32px,5.4vw,76px)/1.04 Unbounded,sans-serif;letter-spa
 .p2{--shape:64% 0,100% 0,100% 42%,56% 53.6%}.p2>div{left:66.5%;top:9%;width:min(27vw,420px)}
 .p3{--shape:0 59%,56% 53.6%,43% 100%,0 100%}.p3>div{left:var(--edge);top:67%;width:36%}
 .p4{--shape:56% 53.6%,100% 42%,100% 100%,43% 100%}.p4>div{left:58%;top:62%;width:min(34vw,480px)}
+/* the long text after the prices: one heading, then rows divided by a hair line */
+.page>.more{padding-top:clamp(90px,15vh,170px);scroll-margin-top:30px}
+.more h2{font-size:clamp(28px,3.8vw,52px)}
+.more h3{margin:0;font:600 clamp(17px,1.5vw,22px)/1.3 Unbounded,sans-serif;text-wrap:balance}
+.more p{margin:0;max-width:60ch;text-wrap:pretty}
+.more .lead{margin-top:18px}
+.more p+p{margin-top:12px;color:var(--soft)}
+.rows{margin:clamp(26px,4vh,44px) 0 0;padding:0;list-style:none}
+.rows>li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:10px clamp(24px,5vw,80px);padding:28px 0;border-top:1px solid rgba(170,235,200,.24)}
+#order .rows{margin-left:clamp(0px,16vw,260px);border-left:1px solid var(--line)}
+#order .rows>li{border-top:0;padding:18px 0 18px clamp(18px,3vw,44px);grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+#order>p{margin-top:22px;margin-left:auto;margin-right:auto}
+#questions .rows{columns:2;column-gap:clamp(36px,6vw,110px)}
+#questions .rows>li{display:block;break-inside:avoid}
+#questions h3{margin-bottom:10px}
+#work .links{margin-top:10px}
+#work .links a,#who a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:6px;text-decoration-thickness:1px;text-decoration-color:var(--line)}
+#who p{margin-top:24px;max-width:34ch;font-size:clamp(20px,2.3vw,32px);line-height:1.45}
+#who p+p{margin-top:12px;font-size:17px}
+#panel .rows{margin-left:clamp(0px,8vw,130px)}
+#panel .rows>li{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+#work dl{margin:0;display:grid;gap:14px}
+#work dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 20px}
+#work dt{color:var(--soft)}
+#work dd{margin:0;max-width:60ch;text-wrap:pretty}
+/* effects (7-words.js). Without the script or with reduced motion none of this changes anything */
+.rows>li{position:relative;transition:background-color .2s var(--ease)}
+.rows>li>.edge{position:absolute;left:0;right:0;top:-1px;height:3px;overflow:hidden;pointer-events:none}
+.edge>i{position:absolute;left:0;top:0;width:260px;height:3px;background:linear-gradient(90deg,transparent,#8df0b8 60%,#fff);opacity:0}
+.rows>li.cut{border-top-color:transparent}
+.rows>li.cut>.edge{background:linear-gradient(rgba(170,235,200,.24),rgba(170,235,200,.24)) top/100% 1px no-repeat;transform-origin:0 50%}
+h2{position:relative}
+h2.shard{color:transparent}
+h2>.sliver{position:absolute;inset:0;color:var(--text);pointer-events:none;user-select:none}
+@media (hover:hover){.rows>li:hover{background-color:rgba(110,235,165,.05)}.rows>li:hover>.edge,.rows>li:focus-within>.edge{background:var(--seam)}}
+.rows>li:focus-within>.edge{background:var(--seam)}
+#work a,#who a{transition:text-decoration-color .2s}
+@media (hover:hover){#work a:hover,#who a:hover{text-decoration-color:var(--seam)}}
 #contact{padding-top:clamp(80px,13vh,150px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"title form" "direct form";column-gap:clamp(36px,6vw,110px);row-gap:36px}
 #contact h2{grid-area:title}
 form{grid-area:form;display:grid;gap:20px;align-content:start}
@@ -114,7 +156,7 @@ label{display:grid;gap:8px;font-weight:500}
 input,textarea{width:100%;padding:14px 16px;border:1px solid rgba(170,235,200,.5);border-radius:2px;background:rgba(4,12,9,.62);color:var(--text);font:inherit;font-size:17px;transition:border-color .2s}
 textarea{min-height:132px;resize:vertical}
 input:hover,textarea:hover{border-color:var(--seam)}
-::placeholder{color:#9cb8a9;opacity:1}
+::placeholder{color:#cfe2d7;opacity:1}
 .send{display:flex}
 button{min-height:52px;padding:8px 24px;border:1px solid #d9f8e6;border-radius:2px;background:#d9f8e6;color:#06150d;font:600 15px/1 Unbounded,sans-serif;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .2s}
 @media (hover:hover){button:hover{background:#fff}}
@@ -141,6 +183,10 @@ footer b{font-weight:inherit;white-space:nowrap}
 .off{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0;white-space:nowrap}
 #info{position:fixed;z-index:9;left:12px;bottom:12px;font:12px/1 ui-monospace,monospace;white-space:pre}
 @media (max-width:900px){
+  .rows>li,#order .rows>li,#panel .rows>li{grid-template-columns:minmax(0,1fr)}
+  #order .rows,#panel .rows{margin-left:0}
+  #work dl div{grid-template-columns:minmax(0,1fr)}
+  #questions .rows{columns:1}
   .page>section>.board{width:auto;height:auto;margin:24px 0 0;display:grid}
   .board svg{display:none}
   .price{position:relative;inset:auto;clip-path:none;padding:38px 0 40px}
@@ -155,15 +201,21 @@ footer b{font-weight:inherit;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
 /* the narrowest phones: brand and menu need their own room */
 @media (max-width:359px){header{gap:12px;padding-inline:14px}header nav{gap:14px;font-size:15px}}
-.nogl canvas,.nogl #visit,.nogl .first{display:none}
+.nogl canvas,.nogl #visit,.nogl #facts,.nogl .first{display:none}
 .nogl .brand{opacity:1;visibility:visible;transform:none}
 .nogl #film{padding:24vh var(--side) 16vh}
 .nogl .off{position:static;width:auto;height:auto;clip-path:none;white-space:normal;font-size:20px;line-height:2}
 .nogl h1.off{font:600 13vw/1.2 Unbounded,sans-serif}
+.nogl header::before{opacity:1}
+.shots{display:none}
+.nogl .shots{display:grid;gap:14px;grid-column:1/-1;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));align-items:start}
+.shots img{width:100%;height:auto}
+.shots figure{margin:0}
+.shots figcaption{margin-top:8px}
 </style>
 <noscript><style>
 /* no script: the same plain page as without WebGL, and the address instead of the form */
-canvas,#visit,form,.first{display:none}
+canvas,#visit,#facts,form,.first{display:none}
 .brand{opacity:1;visibility:visible;transform:none}
 header::before{opacity:1}
 #film{padding:24vh var(--side) 16vh}
@@ -185,20 +237,65 @@ h1.off{font:600 13vw/1.2 Unbounded,sans-serif}
     <div class="first" aria-hidden="true"><b>bytaiyo</b><span>Discord bots, websites, games and 3D, built to order</span></div>
     <h1 class="off">bytaiyo</h1>
     <p class="off">Discord bots, websites, games and 3D, built to order</p>
-    <ul class="off" id="projects"><li><a href="https://tano.pp.ua/">tano</a>: One Discord bot instead of five</li><li><a href="https://github.com/DanyloKob/SPBT_DB">db_bytaiyo</a>: A database that survived 100 crashes</li><li>one second: Coming soon: three more projects</li><li><a href="https://ftl.if.ua/">school site</a>: A lyceum site with 1.6 million visits</li><li><a href="https://if7g.pp.ua/">rugby site</a>: Its players made Ukraine’s junior team</li><li><a href="https://github.com/DanyloKob/class-group-site">group site</a>: A class app that settles whose turn it is</li></ul>
+    <ul class="off" id="projects"><li><a href="https://tano.pp.ua/">tano</a>: One Discord bot instead of five. Free, set up from a web panel. Nine systems, each works on its own</li><li><a href="https://github.com/DanyloKob/SPBT_DB">db_bytaiyo</a>: A database that survived 100 crashes. Reads 1 of 100,000 users in 0.8 µs. Open source, about 3,700 lines</li><li>one second: Coming soon: three more projects</li><li><a href="https://ftl.if.ua/">school site</a>: A lyceum site with 1.6 million visits. Moved off Joomla 2.5. Staff edit it without writing code</li><li><a href="https://if7g.pp.ua/">rugby site</a>: Its players made Ukraine’s junior team. In Ukrainian and English. Says how to join, training is free</li><li><a href="https://github.com/DanyloKob/class-group-site">group site</a>: A class app that settles whose turn it is. Timetable, duty turns, files. Telegram sign-in, no password</li></ul>
     <a id="visit" target="_blank" rel="noopener" tabindex="-1"></a>
+    <ul id="facts" aria-hidden="true"></ul>
   </div>
   <div class="page">
     <section id="prices" tabindex="-1">
       <h2>What it costs</h2>
-      <p class="lead">A guide, not an invoice. You get the exact figure before we start.</p>
+      <p class="lead">A guide, not an invoice.</p>
       <div class="board">
         <svg viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true"><path class="wide" d="M560 300 L596 168 L640 0"/><path d="M560 300 L596 168 L640 0"/><path class="wide" d="M560 300 L262 322 L0 330"/><path d="M560 300 L262 322 L0 330"/><path class="wide" d="M560 300 L508 404 L430 560"/><path d="M560 300 L508 404 L430 560"/><path class="wide" d="M560 300 L742 262 L1000 235"/><path d="M560 300 L742 262 L1000 235"/><path class="wide" d="M596 168 L552 132"/><path d="M596 168 L552 132"/><path class="wide" d="M742 262 L774 296 L771 316"/><path d="M742 262 L774 296 L771 316"/><path class="wide" d="M508 404 L560 430"/><path d="M508 404 L560 430"/></svg>
         <article class="price p1"><div><p class="sum">$1-5</p><h3>Site, deck or 3D model</h3><p>An ordinary site takes 4-7 days. A deck or a light model takes 2-5.</p></div></article>
-        <article class="price p2"><div><p class="sum">$50-100</p><h3>Site with a panel</h3><p>Sign-in, a database and an admin area.</p></div></article>
-        <article class="price p3"><div><p class="sum">By scope</p><h3>Bot, game or animation</h3><p>A bot or the base of a Unity game takes up to a month.</p></div></article>
+        <article class="price p2"><div><p class="sum">$50-100</p><h3>Site with a panel</h3><p>Sign-in, a database and an admin area. Choose it when news, pages or lists change often.</p></div></article>
+        <article class="price p3"><div><p class="sum">By scope</p><h3>Bot, game or animation</h3><p>The price depends on what it has to do. A bot or the base of a Unity game takes up to a month.</p></div></article>
         <article class="price p4"><div><p class="sum">$10-50 <small>a month</small></p><h3>Support after launch</h3><p>Server, domain and fixes. A light site is <span>$10-20</span>, a large one is $50.</p></div></article>
       </div>
+    </section>
+    <section id="order" class="more" tabindex="-1">
+      <h2>How an order goes</h2>
+      <ol class="rows">
+        <li><h3>You say what you need</h3><div><p>A few lines are enough: what to build, for whom and by when. Use the form below, Discord or Telegram.</p><p>For a site, say what a visitor should find there. For a bot, say what it should do on the server.</p></div></li>
+        <li><h3>You get the price</h3><div><p>The exact figure comes before the work starts.</p></div></li>
+        <li><h3>It goes live</h3><div><p>The site opens for its visitors, the bot starts on its server. After that, monthly support can take over the upkeep.</p></div></li>
+      </ol>
+    </section>
+    <section id="panel" class="more" tabindex="-1">
+      <h2>What a panel can do</h2>
+      <p class="lead">These panels are already built. A new one is made for the job.</p>
+      <ul class="rows">
+        <li><h3>Pages and menu</h3><div><p>On the lyceum site, staff add menu items and pages, rename them in place and change their order.</p></div></li>
+        <li><h3>Text without code</h3><div><p>A page is put together from blocks: text, headings, buttons, documents and YouTube videos. Photos on the front page are dragged into place with the mouse.</p></div></li>
+        <li><h3>People and rights</h3><div><p>The lyceum panel has staff accounts with roles. In the class app, each admin gets only the rights they need, such as assigning duty.</p></div></li>
+        <li><h3>Lists that count</h3><div><p>The class app keeps a duty calendar and shows how many turns each person has had. Two people can edit one month at the same time without erasing each other’s names.</p></div></li>
+        <li><h3>Switches and previews</h3><div><p>In the TANO panel, a server owner signs in with Discord, turns systems on and sees a message before it is sent.</p></div></li>
+      </ul>
+    </section>
+    <section id="questions" class="more" tabindex="-1">
+      <h2>Before you order</h2>
+      <ul class="rows">
+        <li><h3>Can an old site be moved to a new one?</h3><div><p>Yes. The lyceum’s old site was moved with 2,167 items, and its old links still open the right pages.</p></div></li>
+        <li><h3>Will the site work on a phone?</h3><div><p>The lyceum site, the rugby site and the class app are all made to be read on a phone.</p></div></li>
+        <li><h3>Can my site be in two languages?</h3><div><p>Yes. The rugby site is in Ukrainian and English.</p></div></li>
+        <li><h3>Can I see the work first?</h3><div><p>Yes. Each project below has a link to the live site or to the code.</p></div></li>
+      </ul>
+    </section>
+    <section id="work" class="more" tabindex="-1">
+      <h2>The work up close</h2>
+      <ul class="rows">
+        <li><div><h3>tano</h3><p class="links"><a href="https://tano.pp.ua/" target="_blank" rel="noopener">tano.pp.ua</a></p></div><dl><div><dt>Does</dt><dd>A free Discord bot with a web panel, for moderation, tickets, levels, private voice rooms, music and more.</dd></div><div><dt>Hard part</dt><dd>The old version read files 8 to 12 times for every message, and a crash during a write could empty a file. The storage was rebuilt as a separate database, the next project here.</dd></div><div><dt>Result</dt><dd>Nine systems, and each one works on its own, so a server owner sets up only what the server needs.</dd></div></dl></li>
+        <li><div><h3>db_bytaiyo</h3><p class="links"><a href="https://github.com/DanyloKob/SPBT_DB" target="_blank" rel="noopener">GitHub</a></p></div><dl><div><dt>Does</dt><dd>A database inside a Node.js program, for bots and small services on one small server. It has typed keys, indexes, records that expire and a scheduler that survives restarts.</dd></div><div><dt>Hard part</dt><dd>Not losing data when the program dies. The writing process was killed 100 times in each of two runs, and another test killed writers about 1,500 times. No confirmed write was lost. Power loss was not tested.</dd></div><div><dt>Result</dt><dd>Reading one of 100,000 users went from 50 ms with JSON files to 0.8 µs, on a laptop. A single saved write on small data is slower than before. The package is 93 KB and the code is open.</dd></div></dl></li>
+        <li><div><h3>school site</h3><p class="links"><a href="https://ftl.if.ua/" target="_blank" rel="noopener">ftl.if.ua</a></p></div><dl><div><dt>Does</dt><dd>The site of the Physics and Technology Lyceum in Ivano-Frankivsk, with a panel where staff edit pages and news.</dd></div><div><dt>Hard part</dt><dd>The old site ran on Joomla 2.5, with no updates since 2014. The new one had to take over 124 sections and 58 menu items.</dd></div><div><dt>Result</dt><dd>The menu keeps its old names and the visitor counter goes on, past 1.6 million.</dd></div></dl></li>
+        <li><div><h3>rugby site</h3><p class="links"><a href="https://if7g.pp.ua/" target="_blank" rel="noopener">if7g.pp.ua</a></p></div><dl><div><dt>Does</dt><dd>The site of a girls’ rugby sevens team in Ivano-Frankivsk. It shows the team’s results and how to join. Training is free.</dd></div><div><dt>Design</dt><dd>The page is built like a rugby jersey: wide bands in the club’s red, black and white, one under another, with no menu bar.</dd></div><div><dt>Result</dt><dd>One page, where the achievements stand word for word in the coach’s own order.</dd></div></dl></li>
+        <li><div><h3>group site</h3><p class="links"><a href="https://github.com/DanyloKob/class-group-site" target="_blank" rel="noopener">GitHub</a></p></div><dl><div><dt>Does</dt><dd>A web app for one class of 20 to 40 people: timetable for two subgroups and alternating weeks, duty turns, project files and photos. The app is in Ukrainian.</dd></div><div><dt>Hard part</dt><dd>Uploaded PowerPoint files are turned into PDF in a closed box with no network.</dd></div><div><dt>Result</dt><dd>Members sign in through Telegram, with no password to remember. Guests can read the timetable and the projects without signing in.</dd></div></dl></li>
+      </ul>
+    </section>
+    <section id="who" class="more" tabindex="-1">
+      <h2>Who makes it</h2>
+      <p>bytaiyo is Taiyo Asano, a developer in Ukraine.</p>
+      <p>One person takes a project from the first idea to the day people use it: the bot or site, its database, its panel and its graphics.</p>
+      <p><a href="https://taiyo.is-a.dev/" target="_blank" rel="noopener">taiyo.is-a.dev</a></p>
     </section>
     <section id="contact" tabindex="-1">
       <h2>Tell us what you need</h2>
@@ -225,7 +322,18 @@ h1.off{font:600 13vw/1.2 Unbounded,sans-serif}
 // one, the same as without WebGL. A script of its own, so that it also catches a main script that does not parse.
 {
   const canvas = document.querySelector('canvas'), up = () => canvas.classList.contains('ready');
-  window.plain = () => { window.filmOff = true; document.documentElement.classList.add('nogl'); document.querySelector('#film').style.height = ''; };
+  // the plain page shows the pictures of each project under its text, fetched only as they are read
+  window.gallery = () => setTimeout(() => {
+    try {
+      const rows = document.querySelectorAll('#work .rows>li'), small = innerWidth / innerHeight < .9; if (document.querySelector('.shots')) return;
+      PROJECTS.filter(p => p.photos[0] !== 'clear').forEach((p, i) => {
+        const box = document.createElement('div'); box.className = 'shots';
+        p.photos.forEach((n, j) => { if (!p.captions[j]) return; const m = new Image(); m.loading = 'lazy'; m.alt = p.name + ': ' + p.captions[j]; m.src = PHOTOS[small && PHOTOS[n + '.phone'] ? n + '.phone' : n]; const f = document.createElement('figure'), t = document.createElement('figcaption'); t.textContent = p.captions[j]; f.append(m, t); box.append(f); });
+        if (rows[i]) rows[i].append(box);
+      });
+    } catch (e) { /* the script with the pictures did not run */ }
+  });
+  window.plain = () => { window.filmOff = true; document.documentElement.classList.add('nogl'); document.querySelector('#film').style.height = ''; gallery(); };
   // only errors of this page: one thrown by a browser extension must not take the film away
   addEventListener('error', e => { if (!up() && (e.filename || '').split('#')[0] === location.href.split('#')[0]) plain(); });
   // and if after 12 s in front of the visitor there is still no frame
@@ -233,30 +341,26 @@ h1.off{font:600 13vw/1.2 Unbounded,sans-serif}
 }
 </script>
 <script>
-const PHOTOS = {"tano-5":"/assets/tano-5.45ec3ded82.webp","tano-1":"/assets/tano-1.274f98d98c.webp","tano-2":"/assets/tano-2.2e71c54b96.webp","tano-3":"/assets/tano-3.088d9aebcb.webp","tano-4":"/assets/tano-4.d885792d2e.webp","db-1":"/assets/db-1.00f436572a.webp","db-2":"/assets/db-2.287e4a7ed0.webp","db-3":"/assets/db-3.c67b774516.webp","school-1":"/assets/school-1.a775f6753d.webp","school-2":"/assets/school-2.6a9f7017e1.webp","school-3":"/assets/school-3.05bbd431eb.webp","rugby-3":"/assets/rugby-3.aaeb82075b.webp","rugby-1":"/assets/rugby-1.a51f2062e3.webp","rugby-2":"/assets/rugby-2.8c6bd73afa.webp","group-1":"/assets/group-1.a344eb3db3.webp","group-2":"/assets/group-2.2d5ae51551.webp","group-3":"/assets/group-3.32f80466a0.webp","etch-taiyo":"/assets/etch-taiyo.55495cbabd.webp"};
+const PHOTOS = {"tano-1":"/assets/tano-1.phone.e3673751a3.webp","tano-2":"/assets/tano-2.20de82a2a9.webp","tano-3":"/assets/tano-3.dd3daf75c6.webp","tano-4":"/assets/tano-4.3a2e679ceb.webp","tano-5":"/assets/tano-5.bd3d47333c.webp","db-1":"/assets/db-1.a7bcb5d1dc.webp","db-2":"/assets/db-2.402562b4c0.webp","db-3":"/assets/db-3.f55471a2df.webp","db-4":"/assets/db-4.282b603464.webp","school-1":"/assets/school-1.65222d3466.webp","school-2":"/assets/school-2.579df31d64.webp","school-3":"/assets/school-3.5470da1b1a.webp","rugby-1":"/assets/rugby-1.b9b04d1d0a.webp","rugby-2":"/assets/rugby-2.538b40b1ee.webp","rugby-3":"/assets/rugby-3.79fc35eaa2.webp","group-1":"/assets/group-1.eae2465389.webp","group-2":"/assets/group-2.3e3031aef0.webp","group-3":"/assets/group-3.c9ae8c3d27.webp","tano-1.phone":"/assets/tano-1.phone.e3673751a3.webp","tano-2.phone":"/assets/tano-2.phone.214f729b1a.webp","tano-3.phone":"/assets/tano-3.phone.c4e088311f.webp","tano-4.phone":"/assets/tano-4.phone.5f879999cc.webp","tano-5.phone":"/assets/tano-5.phone.161d437148.webp","db-1.phone":"/assets/db-1.phone.c7650ccfee.webp","db-2.phone":"/assets/db-2.phone.0ce0ee5fff.webp","db-3.phone":"/assets/db-3.phone.1e04cedc93.webp","db-4.phone":"/assets/db-4.phone.17dab40765.webp","school-1.phone":"/assets/school-1.phone.beb2e05795.webp","school-2.phone":"/assets/school-2.phone.3fd5c40e63.webp","school-3.phone":"/assets/school-3.phone.40a28d4125.webp","rugby-1.phone":"/assets/rugby-1.phone.e038a74022.webp","rugby-2.phone":"/assets/rugby-2.phone.7722f6ef78.webp","rugby-3.phone":"/assets/rugby-3.phone.06d3ad0d53.webp","group-1.phone":"/assets/group-1.phone.c484bb3168.webp","group-2.phone":"/assets/group-2.phone.9a53b51970.webp","group-3.phone":"/assets/group-3.phone.af64debef7.webp","etch-taiyo":"/assets/etch-taiyo.55495cbabd.webp"};
+const SHAPES = {"tano-1":{"desktop":{"aspect":1,"outline":[[0.053,0.06],[0.349,0.002],[0.629,0],[0.86,0.132],[1,0.923],[0,1]]},"phone":{"aspect":1,"outline":[[0.064,0.061],[0.435,0.022],[0.922,0],[1,0.96],[0.812,1],[0,0.953]]}},"tano-2":{"desktop":{"aspect":1.5,"outline":[[0,0],[0.923,0.102],[1,0.925],[0.336,1],[0.111,0.919]]},"phone":{"aspect":0.8,"outline":[[0,0.064],[0.221,0],[1,0.074],[0.914,0.953],[0.72,1],[0.09,0.97]]}},"tano-3":{"desktop":{"aspect":1.5,"outline":[[0,0.125],[0.208,0],[0.889,0.098],[1,0.899],[0.084,1]]},"phone":{"aspect":0.8,"outline":[[0.083,0.05],[0.74,0],[0.917,0.076],[1,1],[0.231,0.964],[0,0.889]]}},"tano-4":{"desktop":{"aspect":1.5,"outline":[[0,0.107],[1,0],[0.925,0.901],[0.689,1],[0.3,0.968],[0.03,0.898]]},"phone":{"aspect":0.8,"outline":[[0.082,0.042],[0.252,0],[0.915,0.032],[1,0.965],[0.721,0.99],[0.22,1],[0,0.921]]}},"tano-5":{"desktop":{"aspect":1.5,"outline":[[0.062,0.156],[0.255,0.075],[0.961,0],[1,0.888],[0.766,1],[0,0.892]]},"phone":{"aspect":0.8,"outline":[[0,0],[0.78,0.037],[1,0.123],[0.926,0.954],[0.731,1],[0.088,0.946]]}},"db-1":{"desktop":{"aspect":1.5,"outline":[[0,0.086],[0.762,0],[1,0.113],[0.917,0.868],[0.718,1],[0.111,0.916]]},"phone":{"aspect":0.8,"outline":[[0,0],[0.545,0.007],[1,0.038],[0.91,0.959],[0.238,1],[0.081,0.937]]}},"db-2":{"desktop":{"aspect":1.5,"outline":[[0.089,0.088],[0.674,0],[0.901,0.062],[1,1],[0,0.868]]},"phone":{"aspect":0.8,"outline":[[0.095,0.033],[0.289,0],[0.922,0.051],[1,0.94],[0,1]]}},"db-3":{"desktop":{"aspect":1.5,"outline":[[0,0],[0.907,0.119],[1,0.897],[0.336,1],[0.175,0.964],[0.072,0.911]]},"phone":{"aspect":0.8,"outline":[[0,0.061],[1,0],[0.912,0.923],[0.738,1],[0.079,0.975]]}},"db-4":{"desktop":{"aspect":1.5,"outline":[[0,0.087],[0.185,0],[0.952,0.099],[1,0.883],[0.111,1]]},"phone":{"aspect":0.8,"outline":[[0.086,0.04],[0.748,0],[0.917,0.045],[1,0.923],[0.203,1],[0,0.936]]}},"school-1":{"desktop":{"aspect":1.5,"outline":[[0,0.11],[0.297,0.044],[0.673,0],[0.876,0.062],[1,0.873],[0.82,1],[0.044,0.897]]},"phone":{"aspect":0.8,"outline":[[0,0.06],[0.309,0.022],[0.776,0],[1,0.066],[0.929,0.856],[0.739,0.949],[0.091,1]]}},"school-2":{"desktop":{"aspect":1.5,"outline":[[0,0.095],[0.745,0],[0.932,0.087],[1,1],[0.121,0.884]]},"phone":{"aspect":0.8,"outline":[[0.086,0.032],[0.712,0],[0.914,0.061],[1,0.92],[0,1]]}},"school-3":{"desktop":{"aspect":1.5,"outline":[[0,0],[1,0.13],[0.961,0.929],[0.334,1],[0.104,0.939]]},"phone":{"aspect":0.8,"outline":[[0.073,0.065],[0.902,0],[1,1],[0.218,0.964],[0,0.901]]}},"rugby-1":{"desktop":{"aspect":1.5,"outline":[[0.119,0.115],[0.217,0.053],[0.381,0],[0.95,0.065],[1,0.889],[0,1]]},"phone":{"aspect":0.8,"outline":[[0.081,0],[0.508,0.024],[0.719,0.056],[0.923,0.124],[1,0.953],[0.192,1],[0,0.925]]}},"rugby-2":{"desktop":{"aspect":1.5,"outline":[[0.055,0.104],[1,0],[0.883,0.879],[0.666,1],[0,0.924]]},"phone":{"aspect":0.8,"outline":[[0,0.108],[0.208,0.046],[1,0],[0.899,1],[0.224,0.96],[0.07,0.893]]}},"rugby-3":{"desktop":{"aspect":1.5,"outline":[[0.102,0.16],[0.377,0.068],[1,0],[0.957,0.944],[0.673,1],[0,0.911]]},"phone":{"aspect":0.8,"outline":[[0.09,0.038],[0.726,0],[0.912,0.054],[1,0.963],[0.786,1],[0,0.953]]}},"group-1":{"desktop":{"aspect":1.5,"outline":[[0.095,0.078],[0.439,0.008],[0.725,0],[0.922,0.073],[1,0.875],[0,1]]},"phone":{"aspect":0.8,"outline":[[0.083,0.065],[0.344,0.035],[0.912,0],[1,0.949],[0.806,1],[0,0.955]]}},"group-2":{"desktop":{"aspect":1.5,"outline":[[0,0],[1,0.115],[0.909,0.918],[0.254,1],[0.091,0.94]]},"phone":{"aspect":0.8,"outline":[[0,0.124],[0.214,0.049],[1,0],[0.918,0.929],[0.754,1],[0.077,0.962]]}},"group-3":{"desktop":{"aspect":1.5,"outline":[[0,0.237],[0.186,0.09],[0.959,0],[1,1],[0.061,0.894]]},"phone":{"aspect":0.8,"outline":[[0,0],[0.769,0.043],[1,0.111],[0.916,0.975],[0.259,1],[0.08,0.919]]}}};
 // ─────────────────────────────────────────────────────────────
 // WHAT IS ON THE SITE. Names, lines, photos, links. Edit here.
-// One photo = one piece of glass (files are in img/, square, 900 × 900).
+// facts: two short lines under the link, while the project stands still (at most ~36 characters each).
+// captions: beside the photos, one line each, shown in place of the facts while that picture is close;
+// an empty one gives the picture no moment of its own (it only stands in the group).
+// One photo = one piece of glass. img/<name>.webp for the desktop, img/<name>.phone.webp for the phone;
+// their shapes and sizes are in outlines.json. The order is the order in which they come close.
 // ─────────────────────────────────────────────────────────────
 const WORD = { name: 'bytaiyo', line: 'Discord bots, websites, games and 3D, built to order' };
 const PROJECTS = [
-  { name: 'tano',        line: 'One Discord bot instead of five',    photos: ['tano-5', 'tano-1', 'tano-2', 'tano-3', 'tano-4'], url: 'https://tano.pp.ua/', link: 'tano.pp.ua', light: [.30, .95, .50] },
-  { name: 'db_bytaiyo',  line: 'A database that survived 100 crashes',        photos: ['db-1', 'db-2', 'db-3'], url: 'https://github.com/DanyloKob/SPBT_DB', link: 'GitHub', light: [.22, .52, .95] },
+  { name: 'tano',        line: 'One Discord bot instead of five',    photos: ['tano-1', 'tano-2', 'tano-3', 'tano-4', 'tano-5'], captions: ['', 'Turn on only the systems you need', 'See a message before members do', 'Music with a queue, run from the browser', 'Every warning, mute and ban in one list'], url: 'https://tano.pp.ua/', link: 'tano.pp.ua', light: [.30, .95, .50], facts: ['Free, set up from a web panel', 'Nine systems, each works on its own'] },
+  { name: 'db_bytaiyo',  line: 'A database that survived 100 crashes',        photos: ['db-1', 'db-2', 'db-3', 'db-4'], captions: ['Save, index and rank in a few lines', 'Reads that took milliseconds take microseconds', 'Killed 100 times, nothing corrupted', 'Planned jobs survive a restart'], url: 'https://github.com/DanyloKob/SPBT_DB', link: 'GitHub', light: [.22, .52, .95], facts: ['Reads 1 of 100,000 users in 0.8 µs', 'Open source, about 3,700 lines'] },
   // Three projects that are not ready to show. 'clear' = a piece of plain glass with no photo.
   { name: 'one second',  line: 'Coming soon: three more projects',  photos: ['clear', 'clear', 'clear'], light: [.30, .95, .55] },
-  { name: 'school site', line: 'A lyceum site with 1.6 million visits',       photos: ['school-1', 'school-2', 'school-3'], url: 'https://ftl.if.ua/', link: 'ftl.if.ua', light: [.50, .72, .95] },
-  { name: 'rugby site',  line: 'Its players made Ukraine’s junior team',        photos: ['rugby-3', 'rugby-1', 'rugby-2'], url: 'https://if7g.pp.ua/', link: 'if7g.pp.ua', light: [.95, .14, .18] },
-  { name: 'group site',  line: 'A class app that settles whose turn it is',  photos: ['group-1', 'group-2', 'group-3'], url: 'https://github.com/DanyloKob/class-group-site', link: 'GitHub', light: [.80, .12, .12] },
+  { name: 'school site', line: 'A lyceum site with 1.6 million visits',       photos: ['school-1', 'school-2', 'school-3'], captions: ['The menu keeps its old names', 'The lyceum bulletin, year by year', 'Staff build a page from blocks'], url: 'https://ftl.if.ua/', link: 'ftl.if.ua', light: [.50, .72, .95], facts: ['Moved off Joomla 2.5', 'Staff edit it without writing code'] },
+  { name: 'rugby site',  line: 'Its players made Ukraine’s junior team',        photos: ['rugby-1', 'rugby-2', 'rugby-3'], captions: ['One page, in Ukrainian and English', 'The team’s results, word for word', 'Bands like the hoops of a rugby jersey'], url: 'https://if7g.pp.ua/', link: 'if7g.pp.ua', light: [.95, .14, .18], facts: ['In Ukrainian and English', 'Says how to join, training is free'] },
+  { name: 'group site',  line: 'A class app that settles whose turn it is',  photos: ['group-1', 'group-2', 'group-3'], captions: ['The day’s lessons for both subgroups', 'Whose turn it is, counted', 'Project files in one place'], url: 'https://github.com/DanyloKob/class-group-site', link: 'GitHub', light: [.80, .12, .12], facts: ['Timetable, duty turns, files', 'Telegram sign-in, no password'] },
 ];
-// The point of a photo that must stay in the middle of its glass: from left, from top (0…1),
-// and how close we look (1 = the photo just covers the piece, smaller = the picture itself gets smaller).
-const LOOK_AT = {
-  'tano-1': [.50, .28], 'tano-2': [.44, .56], 'tano-3': [.40, .44], 'tano-4': [.24, .50], 'tano-5': [.50, .50, .84],
-  'db-1': [.44, .52], 'db-2': [.46, .46], 'db-3': [.36, .52],
-  'school-1': [.50, .40], 'school-2': [.50, .42], 'school-3': [.44, .44],
-  'rugby-1': [.50, .36], 'rugby-2': [.50, .44], 'rugby-3': [.50, .58],
-  'group-1': [.50, .50, .90], 'group-2': [.50, .48], 'group-3': [.52, .56],
-};
 
 // ─────────────────────────────────────────────────────────────
 // THE SCROLL TABLE: [name, desktop, phone] in % of the screen height.
@@ -284,7 +388,14 @@ const CLOSING = [
   ['heal',  30, 28],   // the seams shine and close
   ['pane',  44, 44],   // the sheet grows into the page
 ];
-const BEATS = [...OPENING, ...PROJECTS.flatMap((p, i) => (p.photos[0] === 'clear' ? BLANK : EACH).map(([n, d, p]) => [n + i, d, p])), ...CLOSING];
+// With pictures, 'read' is their moments: the group stands, then each picture comes close in turn (% of the screen height).
+const MOMENT = { group: 24, each: 46, turn: 17, back: 20 };
+const shown_ = p => p.photos[0] !== 'clear';
+const shots_ = p => [...p.photos.keys()].filter(j => p.captions[j]);   // the pictures that come close
+const readLength = p => MOMENT.group + shots_(p).length * MOMENT.each + MOMENT.back;
+// where in 'read' (0…1) picture j stands still and close; j = -1: the group
+const still_ = (p, j) => (j < 0 ? MOMENT.group * .6 : MOMENT.group + shots_(p).indexOf(j) * MOMENT.each + (MOMENT.each + MOMENT.turn) / 2) / readLength(p);
+const BEATS = [...OPENING, ...PROJECTS.flatMap((p, i) => (shown_(p) ? EACH : BLANK).map(([n, d, ph]) => n === 'read' && shown_(p) ? [n + i, readLength(p), readLength(p)] : [n + i, d, ph])), ...CLOSING];
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const mix = (a, b, t) => a + (b - a) * t;
@@ -480,6 +591,31 @@ function breakPiece(solid, hit, parts, seed) {
   level = 1; return out;
 }
 
+// The glass for one picture: the largest copy of its outline that fits on a piece (asp = width : height of
+// the picture, outline in picture coordinates, clockwise). Everything around it breaks off along its edges,
+// so the parts still fit back together exactly.
+function carve(piece, outline, asp, half, R) {
+  const o = outline.map(([u, v]) => [(u - .5) * asp, .5 - v]);
+  const C = piece.filter(f => Math.abs(f.n[2]) < .8).map(f => [f.n[0], f.n[1], Math.max(...o.map(p => f.n[0] * p[0] + f.n[1] * p[1])), f.d - Math.abs(f.n[2]) * half - .001]);
+  const det = (a, b, c) => a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]);
+  let best = [0, 0, 0];                                       // middle x, middle y, height: a linear programme in three numbers
+  for (let i = 0; i < C.length; i++) for (let j = i + 1; j < C.length; j++) for (let k = j + 1; k < C.length; k++) {
+    const m = [C[i], C[j], C[k]], D = det(...m); if (Math.abs(D) < 1e-9) continue;
+    const x = [0, 1, 2].map(col => det(...m.map(r => r.map((v, n) => n === col ? r[3] : v))) / D);
+    if (x[2] > best[2] && C.every(c => c[0] * x[0] + c[1] * x[1] + c[2] * x[2] <= c[3] + 1e-7)) best = x;
+  }
+  const [cx, cy, s] = best, pts = o.map(p => [cx + p[0] * s, cy + p[1] * s, 0]); let body = piece; const small = [];
+  level = 3;
+  pts.forEach((a, i) => {
+    const b = pts[(i + 1) % pts.length], n = v3.norm([-(b[1] - a[1]), b[0] - a[0], 0]), d = v3.dot(n, a);
+    const sides = cut(body, n, a); if (sides.length < 2) return;
+    const k = v3.dot(n, measure(sides[0]).c) < d ? 0 : 1; body = sides[k];
+    const off = sides[1 - k]; small.push(...(measure(off).vol > half * .25 ? crumble(off, 2, R) : [off]));
+  });
+  level = 1;
+  return { body, small, x: cx, y: cy, h: s };
+}
+
 // The largest box of the given shape that fits on a piece: where its name goes.
 function roomFor(solid, aspect, half, margin) {
   const side = solid.filter(f => Math.abs(f.n[2]) < .8).map(f => [f.n[0], f.n[1], f.d - Math.abs(f.n[2]) * half - margin]);
@@ -532,10 +668,10 @@ vec3 nightAt(vec2 q){
 const GLSL_PIECE = `
 uniform vec4 P[16]; uniform float K[16]; uniform int N;
 uniform vec4 uHit; uniform vec2 uCrack;     // where the two cracks start, how far they have run
-bool open(vec2 p, int i){
-  if(K[i]<.5) return true;
-  float w=1.+.45*fract(K[i]*7.13);
-  return K[i]<2.5 ? length(p-uHit.xy)*w<uCrack.x : length(p-uHit.zw)*w<uCrack.y;
+float open(vec2 p, int i, float px){     // how much of this pixel the running crack has reached
+  if(K[i]<.5) return 1.;
+  float w=1.+.45*fract(K[i]*7.13), r=K[i]<2.5 ? uCrack.x-length(p-uHit.xy)*w : uCrack.y-length(p-uHit.zw)*w;
+  return clamp(r/(px*w*.7)+.5,0.,1.);
 }`;
 
 // The scratched drawing. On the first sheet it lies in the glass itself (sheet
@@ -543,14 +679,17 @@ bool open(vec2 p, int i){
 const GLSL_ETCH = `
 uniform vec4 uCut;                          // on the first sheet: middle x, y, size, strength
 const vec3 INK=vec3(.80,.92,.86);
-float scratch(vec2 u, vec2 gx, vec2 gy, vec2 g){   // u: place in the drawing, g: the same in pixels, for the grain
+float vnoise(vec2 p){ vec2 i=floor(p), f=p-i; f*=f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
+float scratch(vec2 u, vec2 gx, vec2 gy, vec2 g, float step_){   // u: place in the drawing, g: the same on the grain's own scale, step_: how far g goes in one pixel
   if(u.x<0.||u.x>1.||u.y<0.||u.y>1.) return 0.;
   float ink=textureGrad(uPics,vec3(u,0.),gx,gy).r; if(ink<=.01) return 0.;
   vec2 sp=vec2(g.x*.83-g.y*.56,g.x*.56+g.y*.83);   // grain: the point of the needle skips
-  float gr=hash(floor(sp*vec2(.11,.9))), gr2=hash(floor(sp*vec2(.55,.55))+7.);
-  return min(1.,min(1.,ink*1.5)*(.55+.65*gr)*(.60+.40*step(.20,gr2)));
+  // where a cell of the grain is smaller than a pixel only its average is left, so it never turns into speckle
+  float gr=mix(.5,clamp((vnoise(sp*vec2(.11,.9))-.5)*1.45+.5,0.,1.),1.-smoothstep(.6,1.4,.9*step_));
+  float skip=mix(.8,smoothstep(.20,.44,vnoise(sp*.55+7.)),1.-smoothstep(.6,1.4,.55*step_));
+  return min(1.,min(1.,ink*1.5)*(.55+.65*gr)*(.60+.40*skip));
 }
-float cut(vec2 p, vec2 gx, vec2 gy){ vec2 f=vec2(1,-1)/uCut.z; return scratch((p-uCut.xy)*f+.5,gx*f,gy*f,p/uUnit*95.); }`;
+float cut(vec2 p, vec2 gx, vec2 gy){ vec2 f=vec2(1,-1)/uCut.z; return scratch((p-uCut.xy)*f+.5,gx*f,gy*f,p/uUnit*95.,length(gx)/uUnit*95.); }`;
 
 const VS_PIECE = `#version 300 es
 precision highp float; precision highp int;
@@ -570,17 +709,18 @@ uniform float uHalf, uGlow, uDim, uFog, uRim, uUnit, uFade;
 uniform float uSolid, uJoin, uBlank, uLit;  // how solid the print is, how visible the cracks, a piece with no photo,
                                             // and how much light of its own it has (none while it is still part of the pane)
 uniform float uWall;                        // a fresh crack: 0 = a hairline, 1 = the gap has opened and shows its walls
+uniform float uHero;                        // the picture is in front of the reader: nothing bends or veils it
 ${GLSL_COMMON}
 ${GLSL_ETCH}
 ${GLSL_BEHIND}
 ${GLSL_PIECE}
 vec4 one(float lay, vec4 r, vec2 q, vec2 gx, vec2 gy){
   if(lay<0.) return vec4(0);
-  vec2 u=(q-r.xy)/r.zw*vec2(.5,-.5); return vec4(textureGrad(uPics,vec3(u+.5,lay),gx/r.zw*.5,gy/r.zw*.5).rgb,1);
+  vec2 u=(q-r.xy)/r.zw*vec2(.5,-.5); float k=mix(.5,.3,uHero); return vec4(textureGrad(uPics,vec3(u+.5,lay),gx/r.zw*k,gy/r.zw*k).rgb,1);
 }
 void main(){
   vec2 gx=dFdx(vO.xy), gy=dFdy(vO.xy); float px=length(gx)+length(gy);
-  if(K[vF]>.5&&!open(vO.xy,vF)) discard;
+  float run=K[vF]>.5?open(vO.xy,vF,px):1.; if(run<=0.) discard;
   vec3 V=normalize(vW-uEye); vec4 qi=vec4(-uQ.xyz,uQ.w); vec3 d=turn(qi,V), n=P[vF].xyz;
   float far=length(vW-uEye), m=uMix<=0.?0.:uMix>=1.?1.:smoothstep(0.,.22,uMix*1.25-length(vO.xy-uHit.zw)/uReach);
   vec3 col; float al;
@@ -595,30 +735,32 @@ void main(){
   } else {
     float e=9., eo=9., ec=9., bev=uRim*.62; vec3 g=n; // e: to the nearest crack of the sheet, ec: of this piece, eo: to the outer edge
     for(int i=0;i<N;i++){
-      if(abs(P[i].z)>.8||!open(vO.xy,i)) continue;
-      float s=P[i].w-dot(P[i].xyz,vO), a=clamp(1.-s/bev,0.,1.); g+=P[i].xyz*a*a*.9*(K[i]>2.5?uWall:1.);
+      if(abs(P[i].z)>.8) continue;
+      float c=open(vO.xy,i,px); if(c<=0.) continue;
+      // never below 0: with antialiasing a pixel's middle can lie outside the face, and exp(-s/w) then shoots up into bright beads along the edge
+      float s=max(P[i].w-dot(P[i].xyz,vO),0.)+(1.-c)*bev, a=clamp(1.-s/bev,0.,1.); g+=P[i].xyz*a*a*.9*(K[i]>2.5?uWall:1.);
       if(K[i]>2.5) ec=min(ec,s); else if(K[i]>.5) e=min(e,s); else eo=min(eo,s);
     }
     float bevel=max(clamp(1.-eo/bev,0.,1.),max(clamp(1.-e/bev,0.,1.),clamp(1.-ec/bev,0.,1.)*uWall)*uJoin);
     g.xy+=.022*vec2(sin(vO.y*2.3/uUnit+vO.x/uUnit),sin(vO.x*1.9/uUnit-vO.y/uUnit));
     g=normalize(g); float nd=dot(g,d); if(nd>-.04){ g=normalize(g-d*(nd+.04)); nd=dot(g,d); }
-    vec3 t=refract(d,g,.66), rw=turn(uQ,reflect(d,g)); vec2 q=vO.xy+t.xy/max(abs(t.z),.2)*uHalf*1.6;
+    vec3 t=refract(d,g,.66), rw=turn(uQ,reflect(d,g)); vec2 q=vO.xy+t.xy/max(abs(t.z),.2)*uHalf*1.6*(1.-uHero);
     vec4 ph=mix(one(uLay.x,uRa,q,gx,gy),one(uLay.y,uRb,q,gx,gy),m);
-    float cov=ph.a, lum=dot(ph.rgb,vec3(.25,.65,.10));
+    float cov=ph.a, lum=dot(ph.rgb/max(ph.a,.001),vec3(.25,.65,.10))*ph.a;
     // the print lets the room through until the piece has come to rest
-    float solid=mix(.44,.985,uSolid), pa=cov*(solid+(1.-solid)*min(1.,lum*.8));
+    float solid=mix(.44,.985,uSolid), pa=mix(cov*(solid+(1.-solid)*min(1.,lum*.8)),cov,uHero);
     float F=.045+.955*pow(1.+nd,5.);
     float ta=.100+.22*F+.030*uBlank;                // the body of the glass: barely there
     float green=max(exp(-eo/(.030*uUnit)),max(exp(-e/(.030*uUnit)),exp(-ec/(.030*uUnit))*uWall)*uJoin);   // and stronger towards a broken edge
     al=ta+(1.-ta)*pa;
     col=vec3(.040,.330,.205)*ta*(1.-pa)+ph.rgb/max(cov,.001)*uDim*pa;
-    float ga=green*mix(.62,.34,cov);
+    float ga=green*mix(.62,.34,cov)*(1.-.55*uHero);
     col=col*(1.-ga)+vec3(.075,.480,.295)*ga; al+=(1.-al)*ga;
     // reflections are light on top: they do not make the glass any less clear
-    col+=room(rw)*((F*.55+.035)*(.25+.75*uLit)+.22*bevel*bevel)*(1.-.60*pa)*mix(.45,1.,uDim);
+    col+=room(rw)*((F*.55+.035)*(.25+.75*uLit)+.22*bevel*bevel)*(1.-.60*pa)*mix(.45,1.,uDim)*(1.-.9*uHero);
     float band=(vO.x*.86+vO.y*.52)/uUnit+rw.x*3.2;   // one soft stripe slides over every face as it turns
     float sheen=smoothstep(.34,.0,abs(band-.15))+.55*smoothstep(.07,.0,abs(band+.42));
-    col+=vec3(.30,.70,.50)*sheen*(.050+.050*uBlank)*(1.-.85*pa)*uLit;
+    col+=vec3(.30,.70,.50)*sheen*(.050+.050*uBlank)*(1.-.85*pa)*uLit*(1.-uHero);
     if(uBack>0.&&pa<.9){ vec2 s=(gl_FragCoord.xy-.5*uRes)/uRes.y; col+=strips(s+g.xy*.09+vec2(.022,-.014))*.6*(1.-pa)*uLit; }
     if(uCut.w>0.) col+=INK*cut(vO.xy,gx,gy)*(.13+.12*sheen)*uCut.w*(1.-pa);
     float w=.0034*uUnit+px*.55, line=max(exp(-eo/w),exp(-min(e,ec)/w)*uJoin);    // every edge catches a hair of light
@@ -628,7 +770,7 @@ void main(){
     if(uGlow>0.){ float seam=min(e,ec); col+=uGlow*(vec3(.66,.96,.80)*.52*exp(-seam/(.005*uUnit+px*.7))+vec3(.16,.62,.38)*(.15*exp(-seam/(.035*uUnit))+.07*exp(-seam/(.14*uUnit)))); }
   }
   float f=exp(-max(far-uUnit*7.5,0.)*uFog); col=mix(NIGHT*1.15*al,col,f);
-  o=vec4(col,al)*uFade;
+  o=vec4(col,al)*uFade*run;
 }`;
 
 // The whole sheet: at the start, and at the end when it becomes the page. What is
@@ -644,9 +786,9 @@ ${GLSL_BEHIND}
 void main(){
   if(vF!=0) discard;                                // only the face that looks at us
   vec2 s=(gl_FragCoord.xy-.5*uRes)/uRes.y, edge=uHalfWH-abs(vO.xy);
-  float e=min(edge.x,edge.y), px=fwidth(e), bw=.070*uUnit, bevel=clamp(1.-e/bw,0.,1.);
-  vec2 away=(edge.x<edge.y?vec2(sign(vO.x),0):vec2(0,sign(vO.y)));
-  vec2 off=(vec2(.030,-.020)+away*.048*step(e,bw))*uS;                  // the bevel bends much harder
+  float px=fwidth(min(edge.x,edge.y)), e=max(min(edge.x,edge.y),0.), bw=.070*uUnit, bevel=clamp(1.-e/bw,0.,1.);
+  vec2 away=mix(vec2(sign(vO.x),0),vec2(0,sign(vO.y)),clamp((edge.x-edge.y)/max(fwidth(edge.x-edge.y),1e-5)+.5,0.,1.));
+  vec2 off=(vec2(.030,-.020)+away*.048*clamp((bw-e)/max(px,1e-5)+.5,0.,1.))*uS;                  // the bevel bends much harder
   vec3 c=nightAt(s+off);
   c+=strips(s+off+vec2(-.052,.034))*.22*uS;                             // the faint second image off the back face
   c=mix(c,vec3(.030,.260,.165),.070+.11*bevel)+vec3(.000,.006,.004);
@@ -656,7 +798,7 @@ void main(){
   if(uCut.w>0.) c+=INK*cut(vO.xy,dFdx(vO.xy),dFdy(vO.xy))*(.13+.13*clamp(shine,0.,1.))*uCut.w;
   if(uMark>0.){
     vec2 u=vec2(s.x-uEtch.x,uEtch.y-s.y)/uEtch.z+.5, one=vec2(1./(uRes.y*uEtch.z),0);
-    c+=INK*scratch(u,one.xy,one.yx,s*uRes.y)*(.085+.13*clamp(shine,0.,1.))*uMark;
+    c+=INK*scratch(u,one.xy,one.yx,u*900.,900./(uRes.y*uEtch.z))*(.085+.13*clamp(shine,0.,1.))*uMark;
   }
   c=mix(c,vec3(.075,.480,.295),exp(-e/(.030*uUnit))*.55*(1.-uMark));        // the green edge of the shards, until it becomes the page
   float line=exp(-e/(.0032*uUnit+px*.6)), inner=exp(-abs(e-bw)/(.0016*uUnit+px*.6));
@@ -778,6 +920,37 @@ const LOOKS = {               // one entry per project, in the order of PROJECTS
 };
 const WAIT = [[.08, .34, .06], [-.12, -.40, -.08], [.14, .36, -.12], [-.08, -.42, .10], [.10, .40, .05], [-.14, -.36, .09]];
 
+// Where the pictures stand as a group after the break: as glass falls, not as a grid. Screen −1…1;
+// x, y: the middle, h: height (a smaller one stands deeper), then the tilt about x, y, z.
+const HEAP = {
+  desktop: {
+    1: [[0, .18, .9, .05, -.12, -.04]],
+    2: [[-.24, .26, .86, .10, .30, -.09], [.34, .06, .70, -.12, -.34, .11]],
+    3: [[-.34, .26, .86, .08, .34, -.10], [.36, .40, .66, .18, -.30, .07], [.14, -.10, .62, -.22, -.16, .15]],
+    4: [[-.38, .30, .80, .10, .36, -.10], [.34, .46, .58, .18, -.26, .09], [.44, -.04, .64, -.20, -.34, .13], [-.04, -.14, .46, -.24, .14, -.16]],
+    5: [[-.48, .34, .70, .08, .34, -.11], [.12, .46, .54, .20, -.14, .08], [.46, .20, .74, .02, -.38, .12], [-.20, -.12, .56, -.24, .20, .14], [.22, -.16, .44, -.20, -.22, -.17]],
+  },
+  phone: {
+    1: [[0, .30, .5, .05, -.12, -.04]],
+    2: [[-.34, .48, .46, .10, .30, -.09], [.36, .10, .40, -.12, -.34, .11]],
+    3: [[-.38, .50, .44, .08, .34, -.10], [.46, .34, .34, .18, -.30, .08], [.02, -.02, .36, -.22, -.14, .15]],
+    4: [[-.40, .52, .42, .10, .34, -.10], [.44, .46, .32, .18, -.28, .09], [.38, .04, .38, -.20, -.32, .13], [-.44, .02, .28, -.24, .14, -.16]],
+    5: [[-.42, .54, .40, .08, .34, -.11], [.44, .60, .28, .20, -.14, .09], [.40, .22, .38, .02, -.36, .12], [-.40, .08, .32, -.24, .20, .14], [.16, -.12, .26, -.20, -.22, -.17]],
+  },
+};
+const layout = (n, phone) => HEAP[phone ? 'phone' : 'desktop'][n].map(([x, y, h, rx, ry, rz]) => ({ x, y, h, rx, ry, rz }));
+// Where picture stands when it is its turn: as large as it may be while the name keeps its place under it.
+function closeUp(shape, aspect, phone) {
+  const top = .82, h = phone ? Math.min(1.84 * aspect / shape.aspect, 1.06) : Math.min(1.264 * aspect / shape.aspect, 1.27);
+  return { x: 0, y: top - h / 2 - (phone ? 0 : 0), h };
+}
+// the cheapest way to give every item its own place
+function nearest(items, places, cost) {
+  let top = null;
+  const walk = (left, done, sum) => { if (top && sum >= top.sum) return; if (done.length === items.length) { top = { sum, done }; return; } left.forEach((s, j) => walk(left.filter((_, q) => q !== j), [...done, s], sum + cost(items[done.length], s))); };
+  walk(places, [], 0); return top.done;
+}
+
 function buildFilm(phone) {
   const R = rng(5), w = phone ? 2.4 : 8.2, h = phone ? 4.2 : 4.45, unit = phone ? .56 : 1, d = .055 * unit;   // thin: window glass, not slabs
   const hit = phone ? [.18, .25, 0] : [.55, .28, 0]; crackId = 0;
@@ -787,10 +960,10 @@ function buildFilm(phone) {
     return { v: [dir[0] * f * (1.5 + R()) * light, dir[1] * f * (1.5 + R()) * light, (1 + R() * 2.4) * f * light],
       ax: v3.norm([-dir[1] + (R() - .5) * .8, dir[0] + (R() - .5) * .8, (R() - .5) * .9]), spin: light < 1 ? .5 : 2.2 + R() * 3 };
   };
-  const box = (solid, name) => {                                         // a square photo that covers the piece, its main point in the middle
-    const v = solid.flatMap(f => f.v), lo = [0, 1].map(a => Math.min(...v.map(p => p[a]))), hi = [0, 1].map(a => Math.max(...v.map(p => p[a]))), [x, y, k = 1] = LOOK_AT[name] || [.5, .5], c = name ? measure(solid).c : [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2];
-    const s = Math.max((c[0] - lo[0]) / x, (hi[0] - c[0]) / (1 - x), (hi[1] - c[1]) / y, (c[1] - lo[1]) / (1 - y)) / 2 * (2 - k);
-    return [c[0] - s * (2 * x - 1), c[1] + s * (2 * y - 1), s, s];
+  const box = (solid, name) => {                                         // the print on the whole piece, before it breaks: covers it, not stretched
+    const v = solid.flatMap(f => f.v), lo = [0, 1].map(a => Math.min(...v.map(p => p[a]))), hi = [0, 1].map(a => Math.max(...v.map(p => p[a])));
+    const asp = name && SHAPES[name] ? SHAPES[name][phone ? 'phone' : 'desktop'].aspect : 1, s = Math.max((hi[0] - lo[0]) / asp, hi[1] - lo[1]) / 2;
+    return [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, s * asp, s];
   };
   const make = (solid, big) => {
     const { vol, c } = measure(solid);
@@ -809,16 +982,22 @@ function buildFilm(phone) {
     const own = (solid, big) => Object.assign(make(solid, big), { hit2: at, name: i, m2: motion(measure(solid).c, at, big ? .5 : 1) });
     const blank = PROJECTS[i].photos[0] === 'clear' ? 1 : 0;           // plain glass: no photo layer at all
     Object.assign(card, { name: i, hit2: hit, rect: box(card.solid, PROJECTS[i].photos[0]), blank });
-    const broken = breakPiece(card.solid, at, n, i + 3);
-    P.parts = broken.map(b => own(b.body, true)); P.chips = broken.flatMap(b => b.small.map(s => own(s, false)));
-    // nearest seat for every part, so nothing crosses on the way
-    const L = LOOKS[phone ? 'phone' : 'desktop'][i]; let top = null; P.text = L.text;
-    const perm = (left, done, cost) => {
-      if (top && cost >= top.cost) return; if (!left.length) { top = { cost, done }; return; }
-      const p = P.parts[done.length], o = v3.sub(p.c, card.c);
-      left.forEach((s, j) => perm(left.filter((_, q) => q !== j), [...done, s], cost + (s[0] * 1.6 - o[0] / unit) ** 2 + (s[1] * 1.4 - o[1] / unit) ** 2));
-    };
-    perm(L.seats, [], 0); P.parts.forEach((p, j) => { p.seat = top.done[j]; p.rank = L.seats.indexOf(top.done[j]); p.blank = blank; p.photo = blank ? -1 : first[i] + p.rank; p.rect = box(p.solid, PROJECTS[i].photos[p.rank]); p.lean = [(R() - .5) * .14, (R() - .5) * .10]; });
+    const broken = breakPiece(card.solid, at, n, i + 3), Rc = rng(70 + i);
+    if (blank) {
+      P.parts = broken.map(b => own(b.body, true)); P.chips = broken.flatMap(b => b.small.map(s => own(s, false)));
+      // nearest seat for every part, so nothing crosses on the way
+      const L = LOOKS[phone ? 'phone' : 'desktop'][i]; P.text = L.text;
+      const got = nearest(P.parts, L.seats, (p, s) => { const o = v3.sub(p.c, card.c); return (s[0] * 1.6 - o[0] / unit) ** 2 + (s[1] * 1.4 - o[1] / unit) ** 2; });
+      P.parts.forEach((p, j) => { p.seat = got[j]; p.rank = L.seats.indexOf(got[j]); p.photo = -1; p.rect = [0, 0, 1, 1]; p.blank = 1; p.lean = [(R() - .5) * .14, (R() - .5) * .10]; });
+    } else {
+      // each picture gets the wedge that lies where the picture will stand in the group
+      const spots = layout(n, phone), wedge = nearest(PROJECTS[i].photos.map((_, j) => j), broken, (j, b) => { const o = v3.sub(measure(b.body).c, card.c); return (spots[j].x - o[0] / unit) ** 2 + (spots[j].y - o[1] / unit) ** 2; });
+      P.chips = []; P.parts = PROJECTS[i].photos.map((name, j) => {
+        const shape = SHAPES[name][phone ? 'phone' : 'desktop'], g = carve(wedge[j].body, shape.outline, shape.aspect, d / 2, Rc), p = own(g.body, true);
+        P.chips.push(...[...wedge[j].small, ...g.small].map(s => own(s, false)));
+        return Object.assign(p, { rank: j, photo: first[i] + j, rect: [g.x, g.y, g.h * shape.aspect / 2, g.h / 2], tall: g.h, off: [g.x - p.c[0], g.y - p.c[1], 0], blank: 0, lean: [(R() - .5) * .14, (R() - .5) * .10] });
+      });
+    }
     for (const c of P.chips) { c.photo = -1; c.blank = blank; }        // splinters are bare glass
     // the crumbs of the name come out of these cracks
     P.cracks = P.parts.flatMap(p => p.solid.filter(f => f.k > 2.5).map(f => f.v.map(v => v3.sub(v, card.c))));
@@ -846,6 +1025,13 @@ function settle(F, aspect, size) {
   };
   const outline = p => p.solid.find(f => f.n[2] > .9).v.map(v => [v[0] - p.c[0], v[1] - p.c[1]]);
   for (const P of F.projects) {
+    if (shown_(PROJECTS[P.i])) {                                          // pictures: fixed places, the name under them
+      const box = P.box = size(P.i, aspect); P.em = box.em; P.left = 0; P.dist = (phone ? 6 : 5.4) * F.unit;
+      // the camera still comes closer: keep off the bottom
+      P.ty = Math.max(phone ? -.36 : -.54, -1 + box.h + box.foot + (phone ? .03 : .06));
+      P.tx = Math.max(-.90, Math.min(phone ? -.86 : -.84, box.right - box.w / aspect));
+      continue;
+    }
     const box = size(P.i, aspect);                                        // name and line, in half-screens
     // and on a low window it moves up until the link under it is on the screen too
     const ty = P.ty = Math.max(P.text[1], -1 + box.h + box.foot);
@@ -854,7 +1040,7 @@ function settle(F, aspect, size) {
     P.em = box.em; P.box = box;
     for (let dist = (phone ? 5.2 : 4.3) * F.unit; dist < 14 * F.unit; dist += .25 * F.unit) {
       const vh = HALF * dist, vw = vh * aspect, top = (phone ? (ty > 0 ? ty - box.h - (PROJECTS[P.i].url ? Math.max(.16, box.foot * 1.15) : .06) : F.top) : F.top) * vh, low = (phone && ty < 0 ? ty + .05 : phone ? -.92 : -.92) * vh;
-      const word = phone ? null : [[tx, ty + .03], [tx, ty - box.h], [tx + box.w / aspect, ty - box.h], [tx + box.w / aspect, ty + .03]].map(v => [v[0] * vw, v[1] * vh]);
+      const word = phone ? null : [[tx, ty + .03], [tx, ty - box.h - box.more], [tx + box.w / aspect, ty - box.h - box.more], [tx + box.w / aspect, ty + .03]].map(v => [v[0] * vw, v[1] * vh]);
       const parts = P.parts.map(p => ({ p, v: outline(p), at: [p.seat[0] * vw, p.seat[1] * vh] })); let rest = 1;
       for (let turn = 0; turn < 260 && rest > .012; turn++) {
         rest = 0; const put = q => q.v.map(v => [v[0] + q.at[0], v[1] + q.at[1]]);
@@ -885,7 +1071,7 @@ function direct(F, T, t, aspect, calm, size) {
   if (F.fit !== aspect) settle(F, aspect, size);
   const b = n => T.get(n), phone = F.phone, U = F.unit, live = calm ? 0 : 1, show = [], names = [];
   const home = b('home'), heal = b('heal'), pane = b('pane'), hit = b('hit'), burst = b('burst'), opened = hit > 0, healed = heal >= 1;
-  const go = PROJECTS.map((_, i) => b('go' + i)), stop = F.stops;
+  const go = PROJECTS.map((_, i) => b('go' + i)), stop = F.stops; let hold = 0, say = [-1, 0, 0];
 
   // ── the camera: straight through the gap, then towards the next piece
   const rest = F.projects.map(P => [stop[P.i][0], stop[P.i][1], stop[P.i][2] + P.dist]), end = [stop[N][0], stop[N][1], stop[N][2] + F.distH];
@@ -939,24 +1125,42 @@ function direct(F, T, t, aspect, calm, size) {
     }
     names[i] = { i, o: null, in: 0, out: 0 };
     if (broke && !late || (broke && i === N - 1 && late)) {
-      const vh = HALF * P.dist, vw = vh * aspect, crack2 = brk > 0 ? 99 : stickSlip(crack) * P.reach * 1.5, gone = smooth(next / .40);
+      const vh = HALF * P.dist, vw = vh * aspect, crack2 = brk > 0 ? 99 : mix(stickSlip(crack), smooth(crack), shown_(PROJECTS[i]) ? .72 : 0) * P.reach * 1.5 /* large pieces: the full lurch of long cracks reads as a flash */, gone = smooth(next / .40);
       names[i] = { i, in: brk, out: clamp(next / .46), em: P.em * vh, o: [S[0] + P.tx * vw, S[1] + P.ty * vh - .80 * P.em * vh, S[2] + .02 * U], from: S, way: [S[0], S[1], P.dist] };
       const n = P.parts.length, flash = Math.sin(Math.PI * clamp(crack * .85 + .1)) * smooth(crack * 2.5) * (1 - smooth(brk * 4));
       // at the swap the broken piece looks exactly like the whole one: print as firm, no walls until the gaps open
       const held = .70 * (1 - smooth(brk / .4)), wall = smooth(brk / .10);
-      if (!late && read < .33) for (const p of P.chips) {
-        const tau = brk * 1.5 + read * 4, a = fly(p, p.m2, S, face, c.c, tau, 1.7 * U); a.pos[2] += (tau * .35 + tau * tau * .40) * (.6 + p.seed) * U; // a splinter is part of the print until it leaves; then the print fades from it and it is bare glass
-        Object.assign(p, a, { crack: 99, crack2, layA: p.blank ? -1 : P.first, ra: c.rect, layB: -1, hit2: P.at, reach: P.reach, mix: smooth(brk / .45), firm: held, join: 1, wall, dim: 1, glow: flash, lit: 1, fade: 1 - smooth((read - .04) / .28) }); show.push(p);
+      const photos = shown_(PROJECTS[i]), since = photos ? read * readLength(PROJECTS[i]) : read * 40, early = since / 40;   // early: as fast as before, however long the moments
+      if (!late && early < .33) for (const p of P.chips) {
+        const tau = brk * 1.5 + early * 4, a = fly(p, p.m2, S, face, c.c, tau, 1.7 * U); a.pos[2] += (tau * .35 + tau * tau * .40) * (.6 + p.seed) * U; // a splinter is part of the print until it leaves; then the print fades from it and it is bare glass
+        Object.assign(p, a, { crack: 99, crack2, layA: p.blank ? -1 : P.first, ra: c.rect, layB: -1, hit2: P.at, reach: P.reach, mix: smooth(brk / .45), firm: held, join: 1, wall, dim: 1, glow: flash, lit: 1, fade: 1 - smooth((early - .04) / .28) }); show.push(p);
       }
+      // the moments: how close each picture is (0 in the group, 1 in front of the reader)
+      const near_ = P.parts.map((_, j) => { const k = photos ? shots_(PROJECTS[i]).indexOf(j) : -1; if (k < 0) return 0; const at = MOMENT.group + k * MOMENT.each; return smoother(clamp((since - at) / MOMENT.turn)) * (1 - smoother(clamp((since - at - MOMENT.each) / MOMENT.turn))) * (late ? 1 - smooth(home / .1) : 1); });
+      const any = Math.min(1, near_.reduce((a, b) => a + b, 0)), spots = photos && layout(n, phone), stay = 1 - smooth(next / .25);
+      hold = Math.max(hold, photos ? any * stay : 0);
+      near_.forEach((k, j) => { if (k * stay > say[2]) say = [i, j, k * stay]; });   // whose caption
+      const ref = [S[0], S[1], S[2] + P.dist * (1 - dolly * smooth(read))];
       if (!(late && home > .62) && seen) for (const p of P.parts) {
         if (late && home > .30) continue;                                  // from here on they are on the way back
+        if (photos) {
+          const a = fly(p, p.m2, S, face, c.c, brk * .5, .5 * U), u = smoother(clamp((brk - .04 - p.rank / n * .10) / .86));
+          const k = near_[p.rank], g = spots[p.rank], z = closeUp(SHAPES[PROJECTS[i].photos[p.rank]][phone ? 'phone' : 'desktop'], aspect, phone), back = any * (1 - k);
+          const x = mix(g.x, z.x, k), y = mix(g.y, z.y, k), hh = Math.pow(g.h, 1 - k) * Math.pow(z.h, k), D = p.tall / (hh * HALF) * (1 + .14 * back);
+          const free = 1 - k, q = quat.euler((g.rx + Math.sin(t * .3 + p.rank) * .018 * live) * free, (g.ry + Math.sin(t * .27 + p.rank * 2) * .025 * live) * free * free, g.rz * free);
+          const dir = [g.x, g.y - .2], l = Math.hypot(...dir) || 1, out = (gone * .7 + next * 1.2) * D * HALF;
+          const off = quat.rot(q, p.off);
+          const to = [ref[0] + x * D * HALF * aspect + dir[0] / l * out - off[0], ref[1] + y * D * HALF + dir[1] / l * out - off[1], ref[2] - D - off[2]];
+          Object.assign(p, { pos: v3.lerp(a.pos, to, u), q: quat.slerp(a.q, q, u), crack: 99, crack2, layA: P.first, ra: c.rect, layB: p.photo, rb: p.rect, firm: Math.max(held, smooth((brk - .62) / .38)) * (1 - gone), join: 1, wall, hit2: P.at, reach: P.reach, mix: smooth((brk - .05) / .6), dim: 1 - .62 * back, glow: flash, lit: 1, hero: k * u, fade: (1 - .45 * back) * (i < N - 1 ? 1 - smooth((next - .55) / .3) : 1) });
+          show.push(p); continue;
+        }
         const a = fly(p, p.m2, S, face, c.c, brk * .5, .5 * U), u = smoother(clamp((brk - .04 - p.rank / n * .10) / .86));
         const at = p.at, l = Math.hypot(at[0], at[1]) || 1, dir = [at[0] / l, at[1] / l], out = Math.max(0, 2.75 * U - l) * gone + gone * next * 1.6 * U;
         const bob = [Math.sin(t * .4 + p.rank * 2) * .4 * drift, Math.cos(t * .36 + p.rank * 1.7) * .5 * drift];
         const near = Math.exp(-((read * (n + .4) - p.rank - .7) ** 2) * 1.8) * smooth(read * 5) * smooth((1 - read) * 5);
         const to = [S[0] + at[0] + bob[0] + dir[0] * out, S[1] + at[1] + bob[1] + dir[1] * out, S[2] + (p.lean[0] + near * .20) * U];
         const w = quat.euler(at[1] / vh * .16 + dir[1] * gone * -.5 + Math.sin(t * .3 + p.rank) * .02 * live, -at[0] / vw * .30 * (1 - near * .8) - dir[0] * gone * .9 + Math.sin(t * .27 + p.rank * 2) * .03 * live, p.lean[1] * (1 - near) + gone * p.lean[1] * 3);
-        Object.assign(p, { pos: v3.lerp(a.pos, to, u), q: quat.slerp(a.q, w, u), crack: 99, crack2, layA: p.blank ? -1 : P.first, ra: c.rect, layB: p.photo, rb: p.rect, firm: Math.max(held, smooth((brk - .62) / .38)) * (1 - gone), join: 1, wall, hit2: P.at, reach: P.reach, mix: smooth((brk - .05) / .6), dim: 1, glow: flash, lit: 1, fade: 1 });
+        Object.assign(p, { pos: v3.lerp(a.pos, to, u), q: quat.slerp(a.q, w, u), crack: 99, crack2, layA: p.blank ? -1 : P.first, ra: c.rect, layB: p.photo, rb: p.rect, firm: Math.max(held, smooth((brk - .62) / .38)) * (1 - gone), join: 1, wall, hit2: P.at, reach: P.reach, mix: smooth((brk - .05) / .6), dim: 1, glow: flash, lit: 1, fade: i < N - 1 ? 1 - smooth((next - .8) / .2) : 1 });   // passed: gone before the next one is read
         show.push(p);
       }
     }
@@ -981,9 +1185,47 @@ function direct(F, T, t, aspect, calm, size) {
 
   // ── the lamp behind everything takes the colour of the project you look at
   let light = [.30, .95, .55], on = .9; PROJECTS.forEach((p, i) => { const k = smooth((go[i] - .25) / .6); light = v3.lerp(light, p.light, k); }); light = v3.lerp(light, [.30, .95, .55], smooth(home)); on = mix(1, .55, smooth(pane));
-  const a = cam[2] * .12 / U; return { show, names, cam, roll, light, back: Math.max(1 - smooth(burst * 1.4), smooth((home - .45) / .55)), pane, lamp: [Math.sin(a) * .55 * aspect * .6, Math.cos(a * 1.3) * .42, on] };
+  const a = cam[2] * .12 / U; return { show, names, cam, roll, light, hold, say, back: Math.max(1 - smooth(burst * 1.4), smooth((home - .45) / .55)), pane, lamp: [Math.sin(a) * .55 * aspect * .6, Math.cos(a * 1.3) * .42, on] };
 }
 const outSoft = t => 1 - Math.pow(1 - clamp(t), 2.2);
+
+// ─────────────────────────────────────────────────────────────
+// PACE. How much of the full drawing size to use, judged only from frames drawn
+// while the film moves. It answers to lasting slowness only, gives back what it
+// took, and gives everything back if fewer pixels did not help.
+// k: 1 = full size. feed(seconds of the frame, the smallest k) → true if k changed.
+// ─────────────────────────────────────────────────────────────
+const pacer = () => {
+  const STEP = .92;
+  let t = 0, n = 0, slow = 0, bad = 0, good = 0, wait = 4, raised = 0, before = 0, slower = .022;      // above this a frame counts as slow
+  const P = { k: 1, feed(dt, min) {
+    if (dt >= .1) return false;                     // a hidden tab, one stall: not a sign of anything
+    t += dt; n++; if (dt > slower) slow++;
+    if (t < 1) return false;                        // one judgement for every second of movement
+    const mean = t / n, share = slow / n, len = t, was = P.k; t = n = slow = 0;
+    if (raised > 0) raised -= len;
+    if (mean < .02) slower = .022;                  // the screen or the machine got faster again
+    if (share > .5) {
+      good = 0;
+      if (++bad < 2) return false;                  // two bad seconds in a row
+      bad = 0;
+      if (P.k <= min + .001) {
+        // at the bottom and no faster than at the top: the pixels were never the trouble
+        if (before && mean > before * .9) { P.k = 1; before = 0; slower = mean * 1.25; }   // e.g. a 30 Hz power-saving screen
+      } else {
+        if (P.k === 1) before = mean;
+        if (raised > 0) { wait = Math.min(64, wait * 2); raised = 0; }   // the last step up was too much: try again later
+        P.k = Math.max(min, P.k * STEP);
+      }
+    } else {
+      bad = 0;
+      if (share < .06) good += len; else good = 0;
+      if (good >= wait && P.k < 1) { good = 0; raised = 4; P.k = P.k / STEP > .99 ? 1 : P.k / STEP; }
+    }
+    return P.k !== was;
+  } };
+  return P;
+};
 
 // ─────────────────────────────────────────────────────────────
 // DRAWING. Night → dust → glass from far to near → names. One pass, one canvas.
@@ -1003,7 +1245,7 @@ const outSoft = t => 1 - Math.pow(1 - clamp(t), 2.2);
   };
   let pNight, pPiece, pText, pDust, pPane, aniso, empty, lost = false;
   const buffer = (data, kind = gl.ARRAY_BUFFER) => { const b = gl.createBuffer(); gl.bindBuffer(kind, b); gl.bufferData(kind, data, gl.STATIC_DRAW); return b; };
-  let F = null, phone = null, aspect = 1, W = 0, H = 0, scale = 1; const T = new Timeline();
+  let F = null, phone = null, aspect = 1, W = 0, H = 0, box = null, resize = false; const T = new Timeline(), pace = pacer();
   function programs() {
     pNight = program(VS_FULL, FS_NIGHT); pPiece = program(VS_PIECE, FS_PIECE); pText = program(VS_TEXT, FS_TEXT); pDust = program(VS_DUST, FS_DUST); pPane = program(VS_PIECE, FS_PANE);
     aniso = gl.getExtension('EXT_texture_filter_anisotropic'); empty = gl.createVertexArray();
@@ -1016,12 +1258,16 @@ const outSoft = t => 1 - Math.pow(1 - clamp(t), 2.2);
   const wide = (s, font) => { pen.font = font + ',sans-serif'; return pen.measureText(s).width / 100; };
   let widths = null;
   const size = (i, aspect) => {                                            // in half-screens of height
-    const hero = i === N, [a, b] = widths[i], ph = phone, room = ph ? 1.74 * aspect : hero ? 1.28 * aspect : .98 * aspect;
-    const em = Math.min(room / a, hero ? (ph ? .30 : .37) : ph ? .125 : .185), line = Math.min(room * (ph ? 1 : 1.2) / b, ph ? .042 : hero ? .050 : .046);
+    const hero = i === N, tight = !hero && shown_(PROJECTS[i]), [a, b] = widths[i], ph = phone, room = ph ? 1.74 * aspect : hero ? 1.28 * aspect : .98 * aspect;
+    const em = Math.min(room / a, hero ? (ph ? .30 : .37) : ph ? (tight ? .11 : .125) : tight ? .115 : .185), line = Math.min(room * (ph ? 1 : 1.2) / b, ph ? .042 : hero ? .050 : .046);
     // how far right a name may reach (−1…1): the margin, less what the camera still comes closer while you read
     const cw = canvas.clientWidth, right = (1 - 2 * clamp(cw * .03, 16, 48) / cw) * (1 - (ph ? .04 : .07));
-    return { em, line, right, foot: 118 / (canvas.clientHeight || 800), w: Math.max(a * em, b * line), h: em * 1.02 + line * 1.75 };
+    // two facts under the link: room for them below the name, where the screen is tall enough to give it
+    const hh = canvas.clientHeight || 800, f = roomy() && !hero && WORDS[i].facts, more = f ? 116 / hh : 0;
+    const fw = f ? 2 * Math.max(...f.map(s => wide(s, '500 100px Manrope') * 16)) / hh : 0;
+    return { em, line, right, more, foot: 118 / hh + more, w: Math.max(a * em, b * line, fw), h: em * 1.02 + line * 1.75 };
   };
+  const roomy = () => (canvas.clientHeight || 800) >= 600;
   const ROW = 360, TW = 2048; let textTex = null, labels = [];
   function write() {
     const c = document.createElement('canvas'), R = rng(11), U = F.unit; c.width = TW; c.height = ROW * WORDS.length; const x = c.getContext('2d', { willReadFrequently: true });
@@ -1068,25 +1314,37 @@ const outSoft = t => 1 - Math.pow(1 - clamp(t), 2.2);
       dust = gl.createVertexArray(); gl.bindVertexArray(dust); buffer(new Float32Array(A)); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(0, 1); gl.bindVertexArray(null); }
   }
 
-  // ── photos: one stack of square pictures; they come in one by one, nearest project first
-  let pics = null, side = 0, shown = 0, etched = 0;   // etched: when the drawing arrived, it comes up softly
+  // ── pictures: one stack of equal layers (every picture is stretched into a layer and unstretched by its piece);
+  // only the set of this device is fetched, and a project only when the reader is one project away from it
+  let pics = null, side = '', shown = 0, etched = 0, wanted = 0, fetching = false;   // etched: when the drawing arrived, it comes up softly
+  const owner = [-1, ...PROJECTS.flatMap((p, i) => p.photos.map(() => i))];           // layer → project
+  let tile, pen2, names;
+  const put = layer => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, pics); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, layer, tile.width, tile.height, 1, gl.RGBA, gl.UNSIGNED_BYTE, tile); };
+  const fetch_ = async () => {
+    if (fetching) return; fetching = true; const mine = pics;
+    while (pics === mine && shown < names.length && owner[shown + 1] <= wanted) {
+      const i = shown, name = names[i];
+      if (name !== 'clear') { const im = new Image(); im.src = PHOTOS[phone && PHOTOS[name + '.phone'] ? name + '.phone' : name]; try { await im.decode(); if (pics !== mine) break; pen2.drawImage(im, 0, 0, tile.width, tile.height); put(i + 1); } catch (e) { /* that piece stays clear */ } }
+      if (pics !== mine) break; shown = i + 1;
+      if (owner[shown + 1] !== owner[shown]) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, pics); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); dirty = true; }
+      await new Promise(requestAnimationFrame);
+    }
+    fetching = false; if (pics !== mine) fetch_();
+  };
+  const want = () => {                                                     // the project on the screen and the next one
+    let at = 0; PROJECTS.forEach((_, i) => { if (T.y >= T.at['go' + i][0]) at = i; });
+    wanted = debug || calm.matches || T.y >= T.at.home[0] ? PROJECTS.length : at + 1; if (pics && shown < names.length && owner[shown + 1] <= wanted) fetch_();
+  };
   function photos() {
-    const names = PROJECTS.flatMap(p => p.photos), s = phone ? 512 : 768; if (pics && s === side) return; if (pics) gl.deleteTexture(pics); side = s; const mine = pics = gl.createTexture();
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, pics); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, Math.floor(Math.log2(s)) + 1, gl.RGBA8, s, s, names.length + 1);
+    names = PROJECTS.flatMap(p => p.photos); const [w, h] = phone ? [800, 1000] : [1500, 1000], key = w + 'x' + h; if (pics && key === side) return; if (pics) gl.deleteTexture(pics); side = key; const mine = pics = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, pics); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, Math.floor(Math.log2(Math.max(w, h))) + 1, gl.RGBA8, w, h, names.length + 1);
     gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     if (aniso) gl.texParameteri(gl.TEXTURE_2D_ARRAY, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 4);
-    const box = document.createElement('canvas'); box.width = box.height = s; const x = box.getContext('2d'); x.imageSmoothingQuality = 'high'; shown = 0;
-    const put = layer => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, pics); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, layer, s, s, 1, gl.RGBA, gl.UNSIGNED_BYTE, box); };
-    const etch = async () => {       // layer 0: the scratch mask of the last pane (white lines on black)
-      x.fillStyle = '#000'; x.fillRect(0, 0, s, s); const im = new Image(); im.src = PHOTOS['etch-taiyo']; try { await im.decode(); if (pics !== mine) return; x.drawImage(im, 0, 0, s, s); } catch (e) { /* the pane stays unscratched */ }
-      put(0); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); etched = etched || performance.now() / 1000; dirty = true;
-    };
-    const next = async i => {
-      if (i >= names.length || pics !== mine) return; if (names[i] === 'clear') return next(i + 1); const im = new Image(); im.src = PHOTOS[names[i]]; try { await im.decode(); } catch (e) { return next(i + 1); } if (pics !== mine) return;
-      x.drawImage(im, 0, 0, s, s); put(i + 1);
-      shown = i + 1; if (shown % 5 === 0 || shown === names.length) gl.generateMipmap(gl.TEXTURE_2D_ARRAY); requestAnimationFrame(() => next(i + 1));
-    };
-    etch().then(() => next(0));
+    tile = document.createElement('canvas'); tile.width = w; tile.height = h; pen2 = tile.getContext('2d'); pen2.imageSmoothingQuality = 'high'; shown = 0;
+    (async () => {       // layer 0: the scratch mask of the last pane (white lines on black)
+      pen2.fillStyle = '#000'; pen2.fillRect(0, 0, w, h); const im = new Image(); im.src = PHOTOS['etch-taiyo']; try { await im.decode(); if (pics !== mine) return; pen2.drawImage(im, 0, 0, w, h); } catch (e) { /* the pane stays unscratched */ }
+      put(0); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); etched = etched || performance.now() / 1000; dirty = true; want();
+    })();
   }
 
   // ── camera
@@ -1097,10 +1355,11 @@ const outSoft = t => 1 - Math.pow(1 - clamp(t), 2.2);
 
   function draw(t) {
     const s = scene = direct(F, T, t, aspect, calm.matches, size), U = F.unit, still = 1 - smooth(T.get('pane')), d = 5 * U;
-    eye = [s.cam[0] + par[0] * .34 * U * still, s.cam[1] + par[1] * .22 * U * still, s.cam[2]]; VP = mul(persp(aspect, .06 * U, 90 * U), look(eye, [s.cam[0] + par[0] * .06 * U * still, s.cam[1] + par[1] * .04 * U * still, s.cam[2] - d], s.roll));
+    const sway = still * (1 - s.hold);                                    // no mouse parallax while a picture is close
+    eye = [s.cam[0] + par[0] * .34 * U * sway, s.cam[1] + par[1] * .22 * U * sway, s.cam[2]]; VP = mul(persp(aspect, .06 * U, 90 * U), look(eye, [s.cam[0] + par[0] * .06 * U * sway, s.cam[1] + par[1] * .04 * U * sway, s.cam[2] - d], s.roll));
     gl.viewport(0, 0, W, H); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
     // below the glass the pane stays put; the strip lights behind it and its reflection move a little with the page
-    const past = calm.matches ? 0 : Math.max(0, scrollY - T.total) / vh;
+    const past = calm.matches ? 0 : Math.min(2, Math.max(0, scrollY - T.total) / vh);   // the page is long: the lights stop after two screens
     const behind = v => { gl.uniform3fv(v.uLamp, s.light); gl.uniform4f(v.uAt, ...s.lamp, aspect); gl.uniform2f(v.uRes, W, H); gl.uniform1f(v.uBack, s.back); gl.uniform1f(v.uShift, past * .11); };
     gl.useProgram(pNight.p); behind(pNight.u); gl.bindVertexArray(empty); gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -1134,7 +1393,7 @@ const outSoft = t => 1 - Math.pow(1 - clamp(t), 2.2);
       } else {
         gl.uniform4fv(u.P, p.planes); gl.uniform1fv(u.K, p.kind); gl.uniform1i(u.N, p.solid.length); gl.uniform4f(u.uHit, p.hit[0], p.hit[1], p.hit2[0], p.hit2[1]); gl.uniform2f(u.uCrack, p.crack, p.crack2);
         gl.uniform2f(u.uLay, p.layA, p.layB); gl.uniform4fv(u.uRa, p.ra); gl.uniform4fv(u.uRb, p.rb);
-        gl.uniform1f(u.uMix, p.mix); gl.uniform1f(u.uReach, p.reach || 2.6 * U); gl.uniform1f(u.uGlow, p.glow); gl.uniform1f(u.uDim, p.dim); gl.uniform1f(u.uFade, p.seen);
+        gl.uniform1f(u.uMix, p.mix); gl.uniform1f(u.uReach, p.reach || 2.6 * U); gl.uniform1f(u.uGlow, p.glow); gl.uniform1f(u.uDim, p.dim); gl.uniform1f(u.uFade, p.seen); gl.uniform1f(u.uHero, p.hero || 0);
         gl.uniform1f(u.uSolid, p.firm); gl.uniform1f(u.uJoin, p.join); gl.uniform1f(u.uBlank, p.blank); gl.uniform1f(u.uLit, p.lit); gl.uniform1f(u.uWall, p.wall);
       }
       gl.drawElements(gl.TRIANGLES, p.count, gl.UNSIGNED_SHORT, p.first * 2);
@@ -1145,8 +1404,13 @@ const outSoft = t => 1 - Math.pow(1 - clamp(t), 2.2);
     let link = null; for (const n of s.names) if (n && n.o && n.i < N && PROJECTS[n.i].url && n.in > .97 && n.out < .02) link = n;
     if (link) { const b = size(link.i, aspect), P = F.projects[link.i], vh = HALF * P.dist, c = project([link.o[0], S_(link.i)[1] + (P.ty - b.h - .015) * vh, link.o[2]]); visit.style.transform = `translate(${c[0].toFixed(1)}px,${c[1].toFixed(1)}px)`; if (visit.dataset.i != link.i) { visit.dataset.i = link.i; visit.href = PROJECTS[link.i].url; visit.textContent = PROJECTS[link.i].link; } }
     visit.classList.toggle('on', !!link);
+    const two = link && roomy() && PROJECTS[link.i].facts;
+    if (two) { facts.style.transform = `${visit.style.transform} translateY(46px)`; if (facts.dataset.i != link.i) { facts.dataset.i = link.i; facts.replaceChildren(...[...two, ''].map(s => Object.assign(document.createElement('li'), { textContent: s }))); facts.lastChild.className = 'cap'; } }
+    facts.classList.toggle('on', !!two);
+    // while a picture is close the two facts give way to its one line: one out, then the other in, both tied to the scroll
+    if (two) { const [i, j, k] = s.say, near = i === link.i ? k : 0, [a, b, cap] = facts.children; a.style.opacity = b.style.opacity = 1 - smooth(near * 2); cap.style.opacity = smooth((near - .5) / .4); if (near > .5) cap.textContent = PROJECTS[i].captions[j]; }
   }
-  const S_ = i => F.stops[i], visit = document.querySelector('#visit');
+  const S_ = i => F.stops[i], visit = document.querySelector('#visit'), facts = document.querySelector('#facts');
   const project = p => { const m = VP, w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15]; return [((m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w * .5 + .5) * canvas.clientWidth, (.5 - (m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w * .5) * canvas.clientHeight]; };
 
   // ── scrolling: the browser scrolls, we only read where it is
@@ -1159,13 +1423,22 @@ const outSoft = t => 1 - Math.pow(1 - clamp(t), 2.2);
     if (isPhone !== phone) { upload(isPhone); photos(); write(); } else if (Math.abs(was - aspect) > .001) write();
     if (h !== vh || F.top === .82) { vh = h; measureFilm(vh); const top = Math.min(.82, .97 - 2 * 66 / h); if (F.top !== top) { F.top = top; F.fit = 0; } }
     if (w !== lw || h !== lh) { lw = w; lh = h; F.fit = 0; }
-    const cap = phone ? 1.3e6 : 2.1e6, s = Math.min(clamp(devicePixelRatio || 1, 1, 2), Math.sqrt(cap / (w * h))) * scale; W = Math.round(w * s); H = Math.round(h * s);
-    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; } dirty = true;
+    sizeUp(); dirty = true;
+  }
+  // The drawing size. Full = one drawn pixel for one screen pixel, up to 2 per CSS pixel and `cap` in all.
+  // Under lasting slowness the pace may take it down, never below 85 % of full.
+  function sizeUp() {
+    const dpr = devicePixelRatio || 1, ratio = Math.min(dpr, 2), fit = cap => Math.min(ratio, Math.sqrt(cap / (lw * lh)));
+    const s = fit(phone ? 1.3e6 : 3.7e6) * pace.k;
+    // the screen pixels the canvas really covers (at 125 % or a zoomed page CSS size × ratio can miss by one, and then the whole picture is resampled)
+    const exact = box && Math.abs(box[0] - lw * dpr) <= dpr + 1 && Math.abs(box[1] - lh * dpr) <= dpr + 1 ? box : [lw * dpr, lh * dpr];
+    W = Math.round(exact[0] * s / dpr); H = Math.round(exact[1] * s / dpr);
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; dirty = true; }
   }
 
   // ── the place you are at, in words that survive a reload, a resize or a turned phone:
   // a beat of the film and how far into it, or a section of the page and how far into that
-  const sections = ['#prices', '#contact'].map(s => document.querySelector(s)), top_ = e => e.getBoundingClientRect().top + scrollY;
+  const sections = ['#prices', '#order', '#panel', '#questions', '#work', '#who', '#contact'].map(s => document.querySelector(s)), top_ = e => e.getBoundingClientRect().top + scrollY;
   const mark = () => {
     const y = scrollY;
     if (y < T.total) { let name = BEATS[0][0]; for (const [n] of BEATS) if (y >= T.at[n][0]) name = n; return [name, (y - T.at[name][0]) / T.at[name][1]]; }
@@ -1195,11 +1468,18 @@ const outSoft = t => 1 - Math.pow(1 - clamp(t), 2.2);
     if (y !== null && !touched) go_(y);
     held = true; kept = mark();
   };
-  let dirty = true, under = 0, prev = 0, slow = 0, fast = 0, stillAt = 0, moved = 0, odd = 0, info = null;
+  let dirty = true, under = 0, prev = 0, stillAt = 0, moved = 0, odd = 0, info = null;
   addEventListener('resize', () => {
     const changed = canvas.clientWidth !== lw || canvas.clientHeight !== lh, was = kept;
     layout(); if (changed && held && was && !lost) go_(place(was));
   });
+  // the canvas's own size in screen pixels, where the browser tells it (not in Safari)
+  try {
+    new ResizeObserver(([e]) => {
+      const d = e.devicePixelContentBoxSize?.[0]; if (!d) return; box = [d.inlineSize, d.blockSize];
+      if (!F || lost || window.filmOff) return; const w = W, h = H; sizeUp(); if (w !== W || h !== H) draw(performance.now() / 1000);
+    }).observe(canvas, { box: 'device-pixel-content-box' });
+  } catch (e) { /* CSS size × ratio does */ }
   addEventListener('hashchange', () => { const y = fromHash(); if (y !== null && !root.classList.contains('nogl')) go_(y); });
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') aim = [e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2]; }, { passive: true });
   if (debug) { info = document.createElement('output'); info.id = 'info'; document.body.append(info); }
@@ -1224,7 +1504,7 @@ const outSoft = t => 1 - Math.pow(1 - clamp(t), 2.2);
   let giveUp = 0;
   canvas.addEventListener('webglcontextlost', e => {
     e.preventDefault(); lost = true; pics = null; if (first) first = undefined;   // the fence died with the context visit.classList.remove('on');
-    giveUp = setTimeout(() => { const was = kept; root.classList.add('nogl'); film_.style.height = ''; go_(was && was[0][0] === '#' ? place(was) : 0); }, 4000);
+    giveUp = setTimeout(() => { const was = kept; root.classList.add('nogl'); film_.style.height = ''; gallery(); go_(was && was[0][0] === '#' ? place(was) : 0); }, 4000);
   });
   canvas.addEventListener('webglcontextrestored', () => {
     clearTimeout(giveUp); const fell = root.classList.contains('nogl');
@@ -1239,10 +1519,10 @@ const outSoft = t => 1 - Math.pow(1 - clamp(t), 2.2);
     if (lost || window.filmOff) return;
     // the canvas comes up only when the graphics card has really finished a frame; until then the plain words stay
     if (first && gl.getSyncParameter(first, gl.SYNC_STATUS) === gl.SIGNALED) { gl.deleteSync(first); first = null; canvas.classList.add('ready'); }
-    const dt = Math.min(.1, (now - prev) / 1000 || .016); prev = now; const y = clamp(scrollY, 0, T.total), was = T.y;
+    const dt = Math.min(.1, (now - prev) / 1000 || .016), last = prev || now; prev = now; const y = clamp(scrollY, 0, T.total), was = T.y;
     root.classList.toggle('inside', scrollY > vh * .12); root.classList.toggle('past', scrollY > T.total);
     if (calm.matches) {            // reduced motion: calm stills that cross-fade, no flying glass
-      const stops = [0, ...PROJECTS.map((_, i) => T.at['read' + i][0] + T.at['read' + i][1] * .12), T.total], near = stops.reduce((a, b) => Math.abs(b - y) < Math.abs(a - y) ? b : a);
+      const stops = [0, ...PROJECTS.flatMap((p, i) => (shown_(p) ? [-1, ...shots_(p)].map(j => still_(p, j)) : [.12]).map(k => T.at['read' + i][0] + T.at['read' + i][1] * k)), T.total], near = stops.reduce((a, b) => Math.abs(b - y) < Math.abs(a - y) ? b : a);
       if (near !== stillAt && !canvas.classList.contains('swap')) { canvas.classList.add('swap'); setTimeout(() => { stillAt = T.y = near; dirty = true; canvas.classList.remove('swap'); }, 180); }
     } else {
       // a mouse wheel jumps 100 px at a time; this only rounds the corners (~70 ms)
@@ -1250,13 +1530,18 @@ const outSoft = t => 1 - Math.pow(1 - clamp(t), 2.2);
       const k = 1 - Math.exp(-dt / .25); par = [par[0] + (aim[0] - par[0]) * k, par[1] + (aim[1] - par[1]) * k];
     }
     if (T.y !== was) { moved = now; dirty = true; }
-    if (!calm.matches && y >= T.total && scrollY !== under) { under = scrollY; dirty = true; }
+    // a new size empties the canvas, so it is set only here, right before a frame is drawn
+    if (resize) { resize = false; sizeUp(); }
+    // behind the text the picture changes only for the first two screens (`past` in draw): after that nothing is drawn again
+    const low = Math.min(scrollY, T.total + 2 * vh); if (!calm.matches && y >= T.total && low !== under) { under = low; dirty = true; }
+    want();
     // nothing to do: below the glass the canvas sleeps, and while you read it draws every second frame
     const asleep = calm.matches || T.y >= T.total; odd ^= 1; if (!dirty && (asleep || (now - moved > 400 && odd))) return;
-    dirty = shown < F.layers - 1; draw(now / 1000);
+    dirty = false; draw(now / 1000);
     if (first === undefined) { first = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); }
-    if (now - moved < 200) { if (dt > .022) slow++; else fast++; if (slow + fast > 40) { if (slow > 20 && scale > .6) { scale *= .85; layout(); } slow = fast = 0; } }
-    if (info) info.textContent = `${T.name()}  ${(T.y / vh * 100).toFixed(0)}%  ${W}×${H}  ${(1 / dt).toFixed(0)} fps`;
+    // the pace is judged while the film moves and everything has loaded
+    if (now - moved < 200 && !fetching) { if (pace.feed((now - last) / 1000, .85)) resize = true; }
+    if (info) info.textContent = `${T.name()}  ${(T.y / vh * 100).toFixed(0)}%  ${W}×${H}  ${(1 / dt).toFixed(0)} fps  pace ${pace.k.toFixed(2)}`;
   }
 
   // The film needs the two fonts for its names, but it never waits for ever: a font that fails or does not
@@ -1313,6 +1598,60 @@ const outSoft = t => 1 - Math.pow(1 - clamp(t), 2.2);
     if (link.length > LONGEST) { tell('Too long for a mail link, so nothing was sent. Your text is still here. Shorten it, or copy it into an email to ', '.', true); return; }
     location.href = link; tell('Your mail app should open with the text ready. If nothing opened, write to ', '.');
   });
+}
+
+// ─────────────────────────────────────────────────────────────
+// THE WORDS AFTER THE GLASS. Two effects, each once, on the way down:
+// a heading joins from slivers of glass, a row's edge is cut and a light runs along it.
+// The text is never hidden. No script or reduced motion: the finished page.
+// ?fx=off switches them off (for timing).
+// ─────────────────────────────────────────────────────────────
+{
+  const fx = new URLSearchParams(location.search).get('fx');
+  if (fx !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const out = 'cubic-bezier(.23,1,.32,1)';
+
+    // the heading in seven slanted slivers (they overlap by a hair, so no seam shows as they meet), each a little out of place, that close into one
+    const join = h => {
+      const r = document.createRange(); r.selectNodeContents(h);
+      const box = h.getBoundingClientRect(), wide = r.getBoundingClientRect().width / box.width * 100, text = h.textContent, n = 7;
+      const cut = i => i <= 0 ? [-3, -3] : i >= n ? [103, 103] : [i / n * wide + [3, -2, 2, -3, 3, -2][i - 1] * wide / 100, i / n * wide - [3, -2, 2, -3, 3, -2][i - 1] * wide / 100];
+      const slivers = Array.from({ length: n }, (_, i) => {
+        const s = document.createElement('span'), a = cut(i), b = cut(i + 1); s.className = 'sliver'; s.setAttribute('aria-hidden', 'true'); s.textContent = text;
+        s.style.clipPath = `polygon(${a[0]}% -20%,${b[0] + .3}% -20%,${b[1] + .3}% 120%,${a[1]}% 120%)`; return s;
+      });
+      h.append(...slivers); h.classList.add('shard');
+      Promise.all(slivers.map((s, i) => s.animate([{ transform: `translate(${(i - 3) * 7}px,${i % 2 ? -12 : 10}px) rotate(${i % 2 ? 2.2 : -1.8}deg)`, opacity: .35 }, { transform: 'none', opacity: 1 }], { duration: 650, delay: i * 18, easing: out, fill: 'backwards' }).finished))
+        .catch(() => {}).then(() => { h.classList.remove('shard'); slivers.forEach(s => s.remove()); });
+    };
+
+    // the hair line over a row is cut from the left, the light runs ahead of the cut
+    const cutRow = (li, wait) => {
+      const edge = li.querySelector(':scope>.edge'), light = edge.firstChild, w = li.clientWidth;
+      edge.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 520, delay: wait, easing: out, fill: 'backwards' });
+      light.animate([{ transform: 'translateX(-260px)', opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 1, offset: .7 }, { transform: `translateX(${w}px)`, opacity: 0 }], { duration: 900, delay: wait, easing: 'cubic-bezier(.45,0,.25,1)' });
+    };
+
+    // once: what is already above the window when first seen (a fast scroll, a reload) stays as it is
+    let group = 0, clear = 0;
+    const seen = new IntersectionObserver(list => {
+      for (const e of list) {
+        if (!e.isIntersecting) { if (e.boundingClientRect.top < 0) seen.unobserve(e.target); continue; }
+        seen.unobserve(e.target); const t = e.target;
+        if (t.tagName === 'H2') join(t);
+        else { clearTimeout(clear); cutRow(t, group++ * 70); clear = setTimeout(() => { group = 0; }, 100); }
+      }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    const start = () => {
+      for (const li of document.querySelectorAll('.more .rows>li')) {
+        const edge = document.createElement('span'); edge.className = 'edge'; edge.setAttribute('aria-hidden', 'true'); edge.append(document.createElement('i')); li.prepend(edge);
+        if (!li.closest('#order')) li.classList.add('cut');
+        seen.observe(li);
+      }
+      for (const h of document.querySelectorAll('.more h2')) seen.observe(h);
+    };
+    document.fonts.ready.then(start);
+  }
 }
 
 </script>
