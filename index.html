@@ -47,7 +47,7 @@
 <style>
 @font-face{font-family:Unbounded;font-weight:600;src:url(/assets/unbounded-600-latin.22f9b928aa.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Manrope;font-weight:500;src:url(/assets/manrope-500-latin.a30ddcd349.woff2) format('woff2');font-display:swap}
-:root{--night:#050807;--text:#e9f5ee;--soft:#b2cabd;--seam:#8df0b8;--line:rgba(170,235,200,.34);--ease:cubic-bezier(.2,.8,.2,1);--side:clamp(20px,5.2vw,88px)}
+:root{--night:#050807;--text:#e9f5ee;--soft:#b2cabd;--seam:#8df0b8;--line:rgba(170,235,200,.34);--ease:cubic-bezier(.2,.8,.2,1);--side:clamp(20px,5.2vw,88px);--under:0px}
 /* a turned iPhone: nothing under the notch or the island (the page is drawn to the edges, viewport-fit=cover) */
 @supports (padding:max(0px,env(safe-area-inset-left))){:root{--side:max(clamp(20px,5.2vw,88px),env(safe-area-inset-left),env(safe-area-inset-right))}}
 /* measured by 5-render.js: the window with Safari's bars hidden, with them shown, and the notch */
@@ -72,13 +72,20 @@ canvas.swap{opacity:0;transition-duration:.17s}
 .first span::before{height:calc(var(--base) + var(--name) * .22 + var(--line) * .92)}
 @media (max-aspect-ratio:9/10){
   .first{--x:7%;--name:min(15vh,18.34vw);--line:min(2.1vh,3.61vw);--base:min(87vh,calc(75vh + 14.67vw))}
-  @supports (height:1lvh){.first{--name:min(15lvh,18.34vw);--line:min(2.1lvh,3.61vw);--base:min(87lvh,calc(75lvh + 14.67vw),calc(100svh - var(--name) * .22 - var(--line) * 1.3 - 10px))}}
+  @supports (height:1lvh){.first{--name:min(15lvh,18.34vw);--line:min(2.1lvh,3.61vw);--base:min(87lvh,calc(75lvh + 14.67vw),calc(100svh - var(--name) * .22 - var(--line) * 1.3 - 10px - var(--under)))}}
 }
 canvas.ready~main .first{opacity:0;visibility:hidden}
 a{color:inherit}
 :is(a,button,input,textarea,section):focus-visible,#visit.ring{outline:2px solid var(--seam);outline-offset:4px;border-radius:2px}
 section:focus{outline:none}
 #film{position:relative}
+/* iPhone, iOS 26 and later: Safari's bar floats over the page, but everything fixed is cut at the bar's upper edge and only
+   the page's plain colour is seen below it. So the film fades into that colour there. --under: the first line stays
+   clear of the fade. (touch-callout: iOS only; anchor-name: from Safari 26. The iPad has no bar at the bottom.) */
+@supports (-webkit-touch-callout:none) and (anchor-name:--a){@media (max-width:500px){
+  :root{--under:22px}
+  #film::before{content:"";position:fixed;inset:auto 0 0;height:clamp(44px,9svh,76px);pointer-events:none;background:linear-gradient(rgba(5,8,7,0),rgba(5,8,7,.1) 25%,rgba(5,8,7,.36) 50%,rgba(5,8,7,.72) 75%,var(--night))}
+}}
 header{position:fixed;z-index:3;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 12px) var(--side) 14px;background:linear-gradient(rgba(5,8,7,.78),rgba(5,8,7,0))}
 header::before{content:"";position:absolute;z-index:-1;inset:0 0 -22px;background:linear-gradient(#060e0a 66%,rgba(6,14,10,0));opacity:0;transition:opacity .25s var(--ease)}
 .past header::before{opacity:1}
@@ -212,7 +219,7 @@ footer b{font-weight:inherit;white-space:nowrap}
 @media (max-width:359px){header{gap:12px;padding-inline:14px}header nav{gap:14px;font-size:15px}}
 /* page zoom at 200 % on a phone leaves about 200 px: the menu takes its own line, the prices shrink */
 @media (max-width:300px){header{flex-wrap:wrap;row-gap:0}header nav{gap:12px;font-size:14px}.price .sum,.price.p1 .sum{font-size:14vw}.sum small{display:block}.p1>div .sum{font-size:24vw}}
-.nogl canvas,.nogl #visit,.nogl #facts,.nogl .first{display:none}
+.nogl canvas,.nogl #visit,.nogl #facts,.nogl .first,.nogl #film::before{display:none}
 .nogl .brand{opacity:1;visibility:visible;transform:none}
 .nogl #film{padding:24vh var(--side) 16vh}
 .nogl .off{position:static;width:auto;height:auto;clip-path:none;white-space:normal;font-size:20px;line-height:2}
@@ -226,7 +233,7 @@ footer b{font-weight:inherit;white-space:nowrap}
 </style>
 <noscript><style>
 /* no script: the same plain page as without WebGL, and the address instead of the form */
-canvas,#visit,#facts,form,.first{display:none}
+canvas,#visit,#facts,form,.first,#film::before{display:none}
 .brand{opacity:1;visibility:visible;transform:none}
 header::before{opacity:1}
 #film{padding:24vh var(--side) 16vh}
@@ -1288,10 +1295,10 @@ const pacer = touch => {
   // other apps even 100lvh moves with them. There the canvas keeps the largest height it has had at this width, and the
   // film is laid out anew only when the width changes or the height changes by more than a quarter.
   const tallBox = document.querySelector('#tall'), lowBox = document.querySelector('#low'), firstBox = document.querySelector('.first');
-  let tall = 0, low = 0, was_w = 0, insetL = 0, insetR = 0;
+  let tall = 0, low = 0, was_w = 0, insetL = 0, insetR = 0, fade = 0;
   const screen_ = () => {
     const w = canvas.clientWidth, h = touch ? tallBox.offsetHeight : canvas.clientHeight, s = lowBox.offsetHeight;
-    const style = getComputedStyle(tallBox); insetL = parseFloat(style.paddingLeft) || 0; insetR = parseFloat(style.paddingRight) || 0;
+    const style = getComputedStyle(tallBox); insetL = parseFloat(style.paddingLeft) || 0; insetR = parseFloat(style.paddingRight) || 0; fade = parseFloat(style.getPropertyValue('--under')) || 0;
     // a keyboard (in a browser inside an app it takes height from the page) is not a new window; it only takes, so a
     // window taller than before counts even with the field still in focus (Android closes the keyboard and keeps it)
     const typing = w === was_w && h < tall && /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName);
@@ -1316,7 +1323,7 @@ const pacer = touch => {
     const fw = f ? 2 * Math.max(...f.map(s => wide(s, '500 100px Manrope') * 16)) / hh : 0;
     // Safari's bars: what of the canvas is under them, in half-screens; the first words stay above them
     const cut = touch ? Math.max(0, 2 * (tall - low) / hh) : 0;
-    const under = hero && ph && cut ? Math.min(.87 * hh, .75 * hh + .4 * em * hh) + (.11 * em + .65 * line) * hh + 10 - low : 0;
+    const under = hero && ph && cut ? Math.min(.87 * hh, .75 * hh + .4 * em * hh) + (.11 * em + .65 * line) * hh + 10 + fade - low : 0;
     // and the notch at the side
     const left = insetL ? Math.max(-.90, -1 + 2 * insetL / cw) : -.90, inset = insetL ? -1 + 2 * insetL / cw : -1;
     return { em, line, right, more, foot: 118 / hh + more, cut, left, inset, lift: Math.max(0, 2 * under / hh), w: Math.max(a * em, b * line, fw), h: em * 1.02 + line * 1.75 };
