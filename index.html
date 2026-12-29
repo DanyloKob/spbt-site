@@ -12,14 +12,14 @@
 <meta property="og:title" content="bytaiyo: Discord bots, websites, games and 3D, built to order">
 <meta property="og:description" content="Projects: tano, db_bytaiyo, school site, rugby site, group site.">
 <meta property="og:url" content="https://spbt.pp.ua/">
-<meta property="og:image" content="https://spbt.pp.ua/assets/img/og.png">
+<meta property="og:image" content="https://spbt.pp.ua/assets/img/og.png?v=b69e529f85">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="bytaiyo: Discord bots, websites, games and 3D, built to order">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="bytaiyo: Discord bots, websites, games and 3D, built to order">
 <meta name="twitter:description" content="Projects: tano, db_bytaiyo, school site, rugby site, group site.">
-<meta name="twitter:image" content="https://spbt.pp.ua/assets/img/og.png">
+<meta name="twitter:image" content="https://spbt.pp.ua/assets/img/og.png?v=b69e529f85">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,7 +29,7 @@
   "alternateName": "SPBT",
   "url": "https://spbt.pp.ua/",
   "logo": "https://spbt.pp.ua/assets/img/favicon.svg",
-  "image": "https://spbt.pp.ua/assets/img/og.png",
+  "image": "https://spbt.pp.ua/assets/img/og.png?v=b69e529f85",
   "description": "Discord bots, websites, games and 3D, built to order",
   "founder": {
     "@type": "Person",
@@ -219,12 +219,42 @@ footer b{font-weight:inherit;white-space:nowrap}
 @media (max-width:359px){header{gap:12px;padding-inline:14px}header nav{gap:14px;font-size:15px}}
 /* page zoom at 200 % on a phone leaves about 200 px: the menu takes its own line, the prices shrink */
 @media (max-width:300px){header{flex-wrap:wrap;row-gap:0}header nav{gap:12px;font-size:14px}.price .sum,.price.p1 .sum{font-size:14vw}.sum small{display:block}.p1>div .sum{font-size:24vw}}
-.nogl canvas,.nogl #visit,.nogl #facts,.nogl .first,.nogl #film::before{display:none}
+.nogl canvas,.nogl #visit,.nogl #facts,.nogl #film::before{display:none}
 .nogl .brand{opacity:1;visibility:visible;transform:none}
-.nogl #film{padding:24vh var(--side) 16vh}
-.nogl .off{position:static;width:auto;height:auto;clip-path:none;white-space:normal;font-size:20px;line-height:2}
-.nogl h1.off{font:600 13vw/1.2 Unbounded,sans-serif}
 .nogl header::before{opacity:1}
+.nogl #film{padding:0}
+.nogl h1.off{position:absolute}
+.nogl .first{display:block;position:relative;opacity:1;visibility:visible;transition:none;height:100vh;height:100svh;min-height:420px;background:center/cover no-repeat;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent);--base:min(79.8svh,calc(65svh + 10.8vw))}
+@media (max-aspect-ratio:9/10){.nogl .first{--base:min(87svh,calc(75svh + 14.67vw))}}
+/* the glass of the last sheet stays behind the whole page, as it does under the film */
+.nogl body::before{content:"";position:fixed;z-index:-1;left:0;top:0;width:100%;height:100vh;height:100lvh;background:center/cover no-repeat}
+.nogl #projects{position:static;width:auto;height:auto;clip-path:none;white-space:normal;overflow:visible;margin:0 auto;padding:0 var(--side);max-width:calc(1280px + 2 * var(--side));list-style:none;scroll-margin-top:90px}
+/* one project: its broken glass beside its words, the sides changing from one to the next */
+.nogl #projects li{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);grid-template-rows:1fr auto auto auto auto 1fr;column-gap:clamp(24px,4vw,72px);margin-top:clamp(48px,9vh,110px);scroll-margin-top:90px;font-size:17px;line-height:1.5}
+.nogl #projects li::before{content:"";grid-column:1;grid-row:1/-1;aspect-ratio:3/2;background:center/contain no-repeat;mix-blend-mode:lighten;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+.nogl #projects li>*{grid-column:2;justify-self:start}
+.nogl #projects li:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+.nogl #projects li:nth-child(even)::before{grid-column:2}
+.nogl #projects li:nth-child(even)>*{grid-column:1}
+.nogl #projects li>i{display:none}
+.nogl #projects li>:is(a,b){grid-row:2;font:600 clamp(32px,4.4vw,62px)/1.12 Unbounded,sans-serif;letter-spacing:-.02em;text-decoration:none;text-wrap:balance}
+.nogl #projects li>a::after{content:attr(data-link);display:block;width:max-content;margin-top:10px;padding:8px 0;font:500 17px/28px Manrope,sans-serif;letter-spacing:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:var(--line)}
+@media (hover:hover){.nogl #projects li>a:hover::after{text-decoration-color:var(--seam)}}
+.nogl #projects li>span{grid-row:3;margin-top:8px;font-size:clamp(18px,1.6vw,22px);text-wrap:balance}
+.nogl #projects li>em{font-style:normal;color:var(--soft);margin-top:6px;text-wrap:pretty}
+.nogl #projects li>span+i+em{grid-row:4;margin-top:16px}
+.nogl #projects li>em~em{grid-row:5}
+/* the three that are not ready: a smaller line of plain glass */
+.nogl #projects li:nth-child(3)>b{font-size:clamp(24px,2.6vw,36px);color:var(--soft)}
+@media (max-width:760px),(max-aspect-ratio:9/10){
+  .nogl #projects li,.nogl #projects li:nth-child(even){grid-template-columns:minmax(0,1fr);grid-template-rows:none;margin-top:56px}
+  .nogl #projects li::before,.nogl #projects li:nth-child(even)::before{grid-column:1;grid-row:1;width:100%;max-width:560px;justify-self:center;margin-bottom:8px}
+  .nogl #projects li>*,.nogl #projects li:nth-child(even)>*{grid-column:1;grid-row:auto!important}
+}
+@media (max-aspect-ratio:9/10){.nogl #projects li::before{aspect-ratio:4/5}}
+.nogl .page>section:first-child{padding-top:clamp(90px,15vh,170px)}
+.nogl .first{background-image:url(/assets/still-hero.da43f83f1a.webp)}.nogl body::before{background-image:url(/assets/still-pane.d18d4c23e8.webp)}.nogl #projects li:nth-child(1)::before{background-image:url(/assets/still-0.d4b811693c.webp)}.nogl #projects li:nth-child(2)::before{background-image:url(/assets/still-1.4dec1882c8.webp)}.nogl #projects li:nth-child(3)::before{background-image:url(/assets/still-2.d54195bf52.webp)}.nogl #projects li:nth-child(4)::before{background-image:url(/assets/still-3.07a7052807.webp)}.nogl #projects li:nth-child(5)::before{background-image:url(/assets/still-4.dff285e345.webp)}.nogl #projects li:nth-child(6)::before{background-image:url(/assets/still-5.033ebf91de.webp)}
+@media (max-aspect-ratio:9/10){.nogl .first{background-image:url(/assets/still-hero.phone.b881c60cea.webp)}.nogl body::before{background-image:url(/assets/still-pane.phone.737f2b4c24.webp)}.nogl #projects li:nth-child(1)::before{background-image:url(/assets/still-0.phone.0b509a9f55.webp)}.nogl #projects li:nth-child(2)::before{background-image:url(/assets/still-1.phone.31dbfc7497.webp)}.nogl #projects li:nth-child(3)::before{background-image:url(/assets/still-2.phone.3d8a5d92b5.webp)}.nogl #projects li:nth-child(4)::before{background-image:url(/assets/still-3.phone.cb7c8b8f9c.webp)}.nogl #projects li:nth-child(5)::before{background-image:url(/assets/still-4.phone.844800b726.webp)}.nogl #projects li:nth-child(6)::before{background-image:url(/assets/still-5.phone.00b5c085c1.webp)}}
 .shots{display:none}
 .nogl .shots{display:grid;gap:14px;grid-column:1/-1;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));align-items:start}
 .shots img{width:100%;height:auto}
@@ -232,14 +262,44 @@ footer b{font-weight:inherit;white-space:nowrap}
 .shots figcaption{margin-top:8px}
 </style>
 <noscript><style>
-/* no script: the same plain page as without WebGL, and the address instead of the form */
-canvas,#visit,#facts,form,.first,#film::before{display:none}
+/* no script: the same page as without WebGL (the rules are those above, without .nogl), the address instead of the form */
+form{display:none}
+canvas,#visit,#facts,#film::before{display:none}
 .brand{opacity:1;visibility:visible;transform:none}
 header::before{opacity:1}
-#film{padding:24vh var(--side) 16vh}
-.off{position:static;width:auto;height:auto;clip-path:none;white-space:normal;font-size:20px;line-height:2}
-h1.off{font:600 13vw/1.2 Unbounded,sans-serif}
-#projects{scroll-margin-top:90px}
+#film{padding:0}
+h1.off{position:absolute}
+.first{display:block;position:relative;opacity:1;visibility:visible;transition:none;height:100vh;height:100svh;min-height:420px;background:center/cover no-repeat;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent);--base:min(79.8svh,calc(65svh + 10.8vw))}
+@media (max-aspect-ratio:9/10){.first{--base:min(87svh,calc(75svh + 14.67vw))}}
+/* the glass of the last sheet stays behind the whole page, as it does under the film */
+body::before{content:"";position:fixed;z-index:-1;left:0;top:0;width:100%;height:100vh;height:100lvh;background:center/cover no-repeat}
+#projects{position:static;width:auto;height:auto;clip-path:none;white-space:normal;overflow:visible;margin:0 auto;padding:0 var(--side);max-width:calc(1280px + 2 * var(--side));list-style:none;scroll-margin-top:90px}
+/* one project: its broken glass beside its words, the sides changing from one to the next */
+#projects li{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);grid-template-rows:1fr auto auto auto auto 1fr;column-gap:clamp(24px,4vw,72px);margin-top:clamp(48px,9vh,110px);scroll-margin-top:90px;font-size:17px;line-height:1.5}
+#projects li::before{content:"";grid-column:1;grid-row:1/-1;aspect-ratio:3/2;background:center/contain no-repeat;mix-blend-mode:lighten;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+#projects li>*{grid-column:2;justify-self:start}
+#projects li:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+#projects li:nth-child(even)::before{grid-column:2}
+#projects li:nth-child(even)>*{grid-column:1}
+#projects li>i{display:none}
+#projects li>:is(a,b){grid-row:2;font:600 clamp(32px,4.4vw,62px)/1.12 Unbounded,sans-serif;letter-spacing:-.02em;text-decoration:none;text-wrap:balance}
+#projects li>a::after{content:attr(data-link);display:block;width:max-content;margin-top:10px;padding:8px 0;font:500 17px/28px Manrope,sans-serif;letter-spacing:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:var(--line)}
+@media (hover:hover){#projects li>a:hover::after{text-decoration-color:var(--seam)}}
+#projects li>span{grid-row:3;margin-top:8px;font-size:clamp(18px,1.6vw,22px);text-wrap:balance}
+#projects li>em{font-style:normal;color:var(--soft);margin-top:6px;text-wrap:pretty}
+#projects li>span+i+em{grid-row:4;margin-top:16px}
+#projects li>em~em{grid-row:5}
+/* the three that are not ready: a smaller line of plain glass */
+#projects li:nth-child(3)>b{font-size:clamp(24px,2.6vw,36px);color:var(--soft)}
+@media (max-width:760px),(max-aspect-ratio:9/10){
+  #projects li,#projects li:nth-child(even){grid-template-columns:minmax(0,1fr);grid-template-rows:none;margin-top:56px}
+  #projects li::before,#projects li:nth-child(even)::before{grid-column:1;grid-row:1;width:100%;max-width:560px;justify-self:center;margin-bottom:8px}
+  #projects li>*,#projects li:nth-child(even)>*{grid-column:1;grid-row:auto!important}
+}
+@media (max-aspect-ratio:9/10){#projects li::before{aspect-ratio:4/5}}
+.page>section:first-child{padding-top:clamp(90px,15vh,170px)}
+.first{background-image:url(/assets/still-hero.da43f83f1a.webp)}body::before{background-image:url(/assets/still-pane.d18d4c23e8.webp)}#projects li:nth-child(1)::before{background-image:url(/assets/still-0.d4b811693c.webp)}#projects li:nth-child(2)::before{background-image:url(/assets/still-1.4dec1882c8.webp)}#projects li:nth-child(3)::before{background-image:url(/assets/still-2.d54195bf52.webp)}#projects li:nth-child(4)::before{background-image:url(/assets/still-3.07a7052807.webp)}#projects li:nth-child(5)::before{background-image:url(/assets/still-4.dff285e345.webp)}#projects li:nth-child(6)::before{background-image:url(/assets/still-5.033ebf91de.webp)}
+@media (max-aspect-ratio:9/10){.first{background-image:url(/assets/still-hero.phone.b881c60cea.webp)}body::before{background-image:url(/assets/still-pane.phone.737f2b4c24.webp)}#projects li:nth-child(1)::before{background-image:url(/assets/still-0.phone.0b509a9f55.webp)}#projects li:nth-child(2)::before{background-image:url(/assets/still-1.phone.31dbfc7497.webp)}#projects li:nth-child(3)::before{background-image:url(/assets/still-2.phone.3d8a5d92b5.webp)}#projects li:nth-child(4)::before{background-image:url(/assets/still-3.phone.cb7c8b8f9c.webp)}#projects li:nth-child(5)::before{background-image:url(/assets/still-4.phone.844800b726.webp)}#projects li:nth-child(6)::before{background-image:url(/assets/still-5.phone.00b5c085c1.webp)}}
 .board svg{clip-path:none}
 #contact{display:block}
 .mail{margin:28px 0 0;font-size:20px;color:var(--soft)}
@@ -256,7 +316,7 @@ h1.off{font:600 13vw/1.2 Unbounded,sans-serif}
     <div class="first" aria-hidden="true"><b>bytaiyo</b><span>Discord bots, websites, games and 3D, built to order</span></div>
     <h1 class="off">bytaiyo</h1>
     <p class="off">Discord bots, websites, games and 3D, built to order</p>
-    <ul class="off" id="projects"><li><a href="https://tano.pp.ua/">tano</a>: One Discord bot instead of five. Free, set up from a web panel. Nine systems, each works on its own</li><li><a href="https://github.com/DanyloKob/SPBT_DB">db_bytaiyo</a>: A database that survived 100 crashes. Reads 1 of 100,000 users in 0.8 µs. Open source, about 3,700 lines</li><li>one second: Coming soon: three more projects</li><li><a href="https://ftl.if.ua/">school site</a>: A lyceum site with 1.6 million visits. Moved off Joomla 2.5. Staff edit it without writing code</li><li><a href="https://if7g.pp.ua/">rugby site</a>: Its players made Ukraine’s junior team. In Ukrainian and English. Says how to join, training is free</li><li><a href="https://github.com/DanyloKob/class-group-site">group site</a>: A class app that settles whose turn it is. Timetable, duty turns, files. Telegram sign-in, no password</li></ul>
+    <ul class="off" id="projects"><li><a href="https://tano.pp.ua/" data-link="tano.pp.ua">tano</a><i>: </i><span>One Discord bot instead of five</span><i>. </i><em>Free, set up from a web panel</em><i>. </i><em>Nine systems, each works on its own</em></li><li><a href="https://github.com/DanyloKob/SPBT_DB" data-link="GitHub">db_bytaiyo</a><i>: </i><span>A database that survived 100 crashes</span><i>. </i><em>Reads 1 of 100,000 users in 0.8 µs</em><i>. </i><em>Open source, about 3,700 lines</em></li><li><b>one second</b><i>: </i><span>Coming soon: three more projects</span></li><li><a href="https://ftl.if.ua/" data-link="ftl.if.ua">school site</a><i>: </i><span>A lyceum site with 1.6 million visits</span><i>. </i><em>Moved off Joomla 2.5</em><i>. </i><em>Staff edit it without writing code</em></li><li><a href="https://if7g.pp.ua/" data-link="if7g.pp.ua">rugby site</a><i>: </i><span>Its players made Ukraine’s junior team</span><i>. </i><em>In Ukrainian and English</em><i>. </i><em>Says how to join, training is free</em></li><li><a href="https://github.com/DanyloKob/class-group-site" data-link="GitHub">group site</a><i>: </i><span>A class app that settles whose turn it is</span><i>. </i><em>Timetable, duty turns, files</em><i>. </i><em>Telegram sign-in, no password</em></li></ul>
     <a id="visit" target="_blank" rel="noopener" tabindex="-1"></a>
     <ul id="facts" aria-hidden="true"></ul>
   </div>
@@ -340,7 +400,7 @@ h1.off{font:600 13vw/1.2 Unbounded,sans-serif}
 // The film may fail to start (an old browser, a broken driver, an error): then the page turns into the plain
 // one, the same as without WebGL. A script of its own, so that it also catches a main script that does not parse.
 {
-  const canvas = document.querySelector('canvas'), up = () => canvas.classList.contains('ready');
+  const up = () => document.querySelector('canvas').classList.contains('ready');   // asked anew: a failed canvas is replaced
   // the plain page shows the pictures of each project under its text, fetched only as they are read
   window.gallery = () => setTimeout(() => {
     try {
@@ -806,7 +866,10 @@ void main(){
   if(vF!=0) discard;                                // only the face that looks at us
   vec2 s=(gl_FragCoord.xy-.5*uRes)/uRes.y, edge=uHalfWH-abs(vO.xy);
   float px=fwidth(min(edge.x,edge.y)), e=max(min(edge.x,edge.y),0.), bw=.070*uUnit, bevel=clamp(1.-e/bw,0.,1.);
-  vec2 away=mix(vec2(sign(vO.x),0),vec2(0,sign(vO.y)),clamp((edge.x-edge.y)/max(fwidth(edge.x-edge.y),1e-5)+.5,0.,1.));
+  // Direct3D: never put sign() inside a vec constructor with a whole-number literal. HLSL's sign() gives an int, ANGLE's
+  // helper for it then has two matches, this shader does not compile and the first draw loses the context.
+  float side=clamp((edge.x-edge.y)/max(fwidth(edge.x-edge.y),1e-5)+.5,0.,1.);
+  vec2 away=vec2(1.-side,side)*sign(vO.xy);
   vec2 off=(vec2(.030,-.020)+away*.048*clamp((bw-e)/max(px,1e-5)+.5,0.,1.))*uS;                  // the bevel bends much harder
   vec3 c=nightAt(s+off);
   c+=strips(s+off+vec2(-.052,.034))*.22*uS;                             // the faint second image off the back face
@@ -888,6 +951,48 @@ precision highp float; in vec2 vUV; out vec4 o;
 ${GLSL_COMMON}
 ${GLSL_BEHIND}
 void main(){ o=vec4(nightAt((vUV-.5)*vec2(uRes.x/uRes.y,1.))+(hash(gl_FragCoord.xy)-.5)*.010,1); }`;
+
+
+// ── THE LIGHTER VERSION, for a graphics card or driver that cannot take the full one. Same vertex shaders, same
+// uniforms where it has them. On purpose nothing a shader compiler can trip on: no loop, no discard, no derivatives,
+// no array walked at run time, no textureGrad. Do not "improve" it with any of those.
+const FS_PIECE_LITE = `#version 300 es
+precision highp float; precision highp int; precision highp sampler2DArray;
+in vec3 vO, vW; flat in int vF; out vec4 o;
+uniform vec4 P[16]; uniform float K[16];
+uniform sampler2DArray uPics; uniform vec2 uLay; uniform vec4 uRa, uRb;
+uniform float uMix, uDim, uFade, uSolid, uJoin, uWall, uUnit;
+void main(){
+  vec3 n=P[vF].xyz; float side=step(abs(n.z),.8), kind=K[vF];
+  float join=mix(1.,uJoin,step(.5,kind))*mix(1.,uWall,step(2.5,kind));      // cracks that have not opened yet stay unseen
+  vec3 a=vec3((vO.xy-uRa.xy)/uRa.zw*vec2(.5,-.5)+.5,max(uLay.x,0.)), b=vec3((vO.xy-uRb.xy)/uRb.zw*vec2(.5,-.5)+.5,max(uLay.y,0.));
+  float m=clamp(uMix,0.,1.), ha=step(0.,uLay.x), hb=step(0.,uLay.y);
+  vec4 ph=mix(vec4(texture(uPics,a).rgb,1.)*ha,vec4(texture(uPics,b).rgb,1.)*hb,m);
+  float pa=ph.a*mix(.44,.985,uSolid), ta=.13;
+  vec3 face=vec3(.040,.330,.205)*ta*(1.-pa)+ph.rgb/max(ph.a,.001)*uDim*pa;
+  vec4 f=vec4(face,ta+(1.-ta)*pa), e=vec4(vec3(.110,.480,.300),.55)*join;
+  o=mix(f,e,side)*uFade;
+}`;
+const FS_PANE_LITE = `#version 300 es
+precision highp float;
+in vec3 vO, vW; flat in int vF; out vec4 o;
+uniform vec2 uHalfWH; uniform float uUnit;
+${GLSL_COMMON}
+${GLSL_BEHIND}
+void main(){
+  vec2 s=(gl_FragCoord.xy-.5*uRes)/uRes.y, edge=uHalfWH-abs(vO.xy);
+  float e=max(min(edge.x,edge.y),0.), front=1.-step(.5,float(vF));
+  vec3 c=mix(nightAt(s),vec3(.030,.260,.165),.08);
+  c+=vec3(.55,1.,.76)*exp(-e/(.011*uUnit))*.36;
+  o=vec4(c,1.)*front;
+}`;
+const FS_TEXT_LITE = `#version 300 es
+precision highp float; in vec2 vU; in vec3 vN, vW; in float vLand, vA; out vec4 o;
+uniform sampler2D uText;
+void main(){
+  float a=mix(.5,texture(uText,vU).r,vLand)*vA;
+  o=vec4(mix(vec3(.20,.62,.42),vec3(.925,.975,.945),vLand)*a,a);
+}`;
 
 // ─────────────────────────────────────────────────────────────
 // THE FLIGHT. One sheet → a piece per project → every piece opens into photos → one sheet.
@@ -1264,13 +1369,36 @@ const pacer = touch => {
 };
 
 // ─────────────────────────────────────────────────────────────
+// WHICH VERSION. 2 = the film, 1 = the lighter film, 0 = the page without it. A graphics card or driver can fail on
+// the full one, so what worked is remembered in this browser for some days and the next visit does not fail first.
+// The memory is dropped by itself when the shaders change. ?level=0|1|2 forces one and remembers nothing.
+// ─────────────────────────────────────────────────────────────
+const LEVELS = (() => {
+  const KEY = 'film-level', DAYS = [2, 7], forced = new URLSearchParams(location.search).get('level');
+  const stamp = [VS_PIECE, FS_PIECE, FS_PANE, VS_TEXT, FS_TEXT, VS_DUST, FS_DUST, FS_NIGHT].join('').split('').reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619), -2128831035) >>> 0;
+  return {
+    read() {
+      if (/^[012]$/.test(forced)) return +forced;
+      try { const m = JSON.parse(localStorage.getItem(KEY)); if (m && m.v === stamp && (m.l === 0 || m.l === 1) && Date.now() - m.t < DAYS[m.l] * 864e5) return m.l; } catch (e) { /* no storage: the full one */ }
+      return 2;
+    },
+    keep(l) { if (forced === null) try { localStorage.setItem(KEY, JSON.stringify({ l, t: Date.now(), v: stamp })); } catch (e) { /* asked again next time */ } },
+  };
+})();
+
+// ─────────────────────────────────────────────────────────────
 // DRAWING. Night → dust → glass from far to near → names. One pass, one canvas.
 // Stops completely while you read the rest of the page.
 // ─────────────────────────────────────────────────────────────
 (() => {
-  const canvas = document.querySelector('canvas'), film_ = document.querySelector('#film'), root = document.documentElement;
-  const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, depth: false, powerPreference: 'default' });
-  if (!gl) { plain(); return; }
+  let canvas = document.querySelector('canvas'), gl = null, level = LEVELS.read(), told = 2;
+  const film_ = document.querySelector('#film'), root = document.documentElement;
+  // one line in the console when the visitor gets less than the full film, and nothing else
+  const tellLevel = () => { if (level < told) { told = level; console.info(level ? 'film: the lighter version' : 'film: off, the page without it'); } };
+  const context = () => { gl = canvas.getContext('webgl2', { antialias: level === 2, alpha: false, depth: false, powerPreference: 'default' }); return !!gl; };
+  // no graphics card at all is not remembered: WebGL can be back a minute later
+  while (level && !context()) level--;
+  if (!level) { plain(); tellLevel(); return; }
   const Q = new URLSearchParams(location.search), debug = Q.has('debug'), calm = matchMedia('(prefers-reduced-motion: reduce)');
   // a finger, not a mouse; handset: a phone, however it is held
   const touch = matchMedia('(pointer: coarse)').matches, handset = touch && Math.min(screen.width, screen.height) < 500;
@@ -1285,11 +1413,10 @@ const pacer = touch => {
   const buffer = (data, kind = gl.ARRAY_BUFFER) => { const b = gl.createBuffer(); gl.bindBuffer(kind, b); gl.bufferData(kind, data, gl.STATIC_DRAW); return b; };
   let F = null, phone = null, aspect = 1, W = 0, H = 0, box = null, resize = false; const T = new Timeline(), pace = pacer(touch);
   function programs() {
-    pNight = program(VS_FULL, FS_NIGHT); pPiece = program(VS_PIECE, FS_PIECE); pText = program(VS_TEXT, FS_TEXT); pDust = program(VS_DUST, FS_DUST); pPane = program(VS_PIECE, FS_PANE);
+    const lite = level < 2;
+    pNight = program(VS_FULL, FS_NIGHT); pPiece = program(VS_PIECE, lite ? FS_PIECE_LITE : FS_PIECE); pText = program(VS_TEXT, lite ? FS_TEXT_LITE : FS_TEXT); pDust = lite ? null : program(VS_DUST, FS_DUST); pPane = program(VS_PIECE, lite ? FS_PANE_LITE : FS_PANE);
     aniso = gl.getExtension('EXT_texture_filter_anisotropic'); empty = gl.createVertexArray();
   }
-  // a program that does not compile or link: the plain page, and the rest of this script (the form) still runs
-  try { programs(); } catch (e) { console.error(e); plain(); return; }
 
   // ── the window. On a touch screen the bars of the browser come and go while you scroll, and in the browsers inside
   // other apps even 100lvh moves with them. There the canvas keeps the largest height it has had at this width, and the
@@ -1399,7 +1526,7 @@ const pacer = touch => {
   };
   const put = layer => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, pics); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, layer, tile.width, tile.height, 1, gl.RGBA, gl.UNSIGNED_BYTE, tile); };
   const fetch_ = async () => {
-    if (fetching) return; fetching = true; const mine = pics;
+    if (fetching || !pics) return; fetching = true; const mine = pics;
     while (pics === mine && shown < names.length && owner[shown + 1] <= wanted) {
       const i = shown, name = names[i];
       const im = await picture(PHOTOS[phone && PHOTOS[name + '.phone'] ? name + '.phone' : name], lateFor(mine, i + 1));
@@ -1436,7 +1563,7 @@ const pacer = touch => {
   const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; };
   const persp = (a, n, f) => { const t = 1 / HALF; return [t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]; };
   const look = (e, c, roll) => { const z = v3.norm(v3.sub(e, c)), x = v3.norm(v3.cross([Math.sin(roll), Math.cos(roll), 0], z)), y = v3.cross(z, x); return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -v3.dot(x, e), -v3.dot(y, e), -v3.dot(z, e), 1]; };
-  let aim = [0, 0], par = [0, 0], eye = [0, 0, 1], VP = null, scene = null;
+  let aim = [0, 0], par = [0, 0], eye = [0, 0, 1], VP = null, scene = null, bare = false;
 
   function draw(t) {
     const s = scene = direct(F, T, t, aspect, calm.matches, size), U = F.unit, still = 1 - smooth(T.get('pane')), d = 5 * U;
@@ -1448,7 +1575,7 @@ const pacer = touch => {
     const behind = v => { gl.uniform3fv(v.uLamp, s.light); gl.uniform4f(v.uAt, ...s.lamp, aspect); gl.uniform2f(v.uRes, W, H); gl.uniform1f(v.uBack, s.back); gl.uniform1f(v.uShift, past * .11); };
     gl.useProgram(pNight.p); behind(pNight.u); gl.bindVertexArray(empty); gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    if (still > .02) { gl.useProgram(pDust.p); gl.uniformMatrix4fv(pDust.u.uVP, false, VP); gl.uniform3fv(pDust.u.uEye, eye); gl.uniform4f(pDust.u.uD, 26 * U, 6.5 * U * Math.max(1, aspect * .8), calm.matches ? 0 : t, .035 * U); gl.bindVertexArray(dust); gl.drawArraysInstanced(gl.TRIANGLES, 0, 3, dustN); }
+    if (still > .02 && pDust) { gl.useProgram(pDust.p); gl.uniformMatrix4fv(pDust.u.uVP, false, VP); gl.uniform3fv(pDust.u.uEye, eye); gl.uniform4f(pDust.u.uD, 26 * U, 6.5 * U * Math.max(1, aspect * .8), calm.matches ? 0 : t, .035 * U); gl.bindVertexArray(dust); gl.drawArraysInstanced(gl.TRIANGLES, 0, 3, dustN); }
 
     // glass is see-through: no depth buffer, the pieces are painted from far to near, the names at their own depth
     const list = s.show.filter(p => { if (p.fade < .01) return false; const z = eye[2] - p.pos[2]; if (z < -p.size || z > 62 * U) return false; p.seen = (p.fade ?? 1) * (p.big ? 1 : smooth((z - .6 * U) / (1.3 * U))); if (p.seen < .01) return false; const r = Math.max(z, 0) * HALF + p.size * 1.2 * (p.scale ? 3 : 1); return Math.abs(p.pos[1] - eye[1]) < r * 1.15 + .3 && Math.abs(p.pos[0] - eye[0]) < r * Math.max(aspect, 1) * 1.1 + p.size; });
@@ -1462,7 +1589,7 @@ const pacer = touch => {
       if (prog === pPiece) { gl.uniform3fv(u.uEye, eye); gl.uniform1f(u.uHalf, F.d / 2); gl.uniform1f(u.uFog, .052 / U); gl.uniform1f(u.uRim, .048 * U); }
       gl.uniform1f(u.uUnit, U);
     };
-    const words = s.names.filter(n => n && n.o && n.in > 0 && n.out < 1).sort((a, b) => a.o[2] - b.o[2]);
+    const words = bare ? [] : s.names.filter(n => n && n.o && n.in > 0 && n.out < 1).sort((a, b) => a.o[2] - b.o[2]);
     const write_ = n => { use(pText); const x = pText.u, l = labels[n.i]; gl.uniform3fv(x.uO, n.o); gl.uniform3fv(x.uFrom, n.from); gl.uniform4f(x.uK, n.in, n.out, n.em, t); gl.uniform4f(x.uWay, ...n.way, l.w); gl.bindVertexArray(l.vao); gl.drawArrays(gl.TRIANGLES, 0, l.n); };
     let w = 0; const opening = T.y < T.at.hit0[0] && etched > 0, up = calm.matches ? 1 : smooth((performance.now() / 1000 - etched) / .9);
     for (const p of list) {
@@ -1517,7 +1644,7 @@ const pacer = touch => {
   // (a fast phone or upright iPad: up to 2.5 and a larger cap, see pace). Under lasting slowness the pace takes it
   // down, never below 85 % of full with a mouse, 60 % on a touch screen.
   function sizeUp() {
-    const dpr = devicePixelRatio || 1, ratio = Math.min(dpr, pace.sharp ? 2.5 : 2), fit = cap => Math.min(ratio, Math.sqrt(cap / (lw * lh)));
+    const dpr = devicePixelRatio || 1, ratio = Math.min(dpr, level < 2 ? 1.5 : pace.sharp ? 2.5 : 2), fit = cap => Math.min(ratio, Math.sqrt(cap / (lw * lh)));
     const s = fit(phone ? (pace.sharp ? 2e6 : 1.3e6) : handset ? 1.3e6 : touch ? 2.5e6 : 3.7e6) * pace.k;
     // the screen pixels the canvas really covers (at 125 % or a zoomed page CSS size × ratio can miss by one, and then the whole picture is resampled)
     const exact = box && Math.abs(box[0] - lw * dpr) <= dpr + 1 && Math.abs(box[1] - lh * dpr) <= dpr + 1 ? box : [lw * dpr, lh * dpr];
@@ -1563,12 +1690,17 @@ const pacer = touch => {
     layout(); if ((lw !== w || vh !== h) && held && was && !lost) go_(place(was));   // bars that only moved: nothing is scrolled
   });
   // the canvas's own size in screen pixels, where the browser tells it (not in Safari)
-  try {
-    new ResizeObserver(([e]) => {
-      const d = e.devicePixelContentBoxSize?.[0]; if (!d) return; box = [d.inlineSize, d.blockSize];
-      if (!F || lost || window.filmOff) return; const w = W, h = H; sizeUp(); if (w !== W || h !== H) draw(performance.now() / 1000);
-    }).observe(canvas, { box: 'device-pixel-content-box' });
-  } catch (e) { /* CSS size × ratio does */ }
+  let watcher = null;
+  const watch = () => {
+    try {
+      watcher?.disconnect();
+      watcher = new ResizeObserver(([e]) => {
+        const d = e.devicePixelContentBoxSize?.[0]; if (!d || e.target !== canvas) return; box = [d.inlineSize, d.blockSize];
+        if (!F || lost || window.filmOff || !pics) return; const w = W, h = H; sizeUp(); if (w !== W || h !== H) draw(performance.now() / 1000);
+      });
+      watcher.observe(canvas, { box: 'device-pixel-content-box' });
+    } catch (e) { /* CSS size × ratio does */ }
+  };
   addEventListener('hashchange', () => { const y = fromHash(); if (y !== null && !root.classList.contains('nogl')) go_(y); });
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') aim = [e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2]; }, { passive: true });
   if (debug) { info = document.createElement('output'); info.id = 'info'; document.body.append(info); }
@@ -1590,26 +1722,83 @@ const pacer = touch => {
   document.querySelector('#projects').addEventListener('focusin', e => { if (byKey) { visit.classList.add('ring'); requestAnimationFrame(() => goTo.project(items.indexOf(e.target.closest('li')))); } });
   document.querySelector('#projects').addEventListener('focusout', () => visit.classList.remove('ring'));
 
-  let giveUp = 0;
-  canvas.addEventListener('webglcontextlost', e => {
-    e.preventDefault(); lost = true; pics = null; if (first) first = undefined; visit.classList.remove('on'); facts.classList.remove('on');   // the fence died with the context
+  // ── when the graphics card fails. Every program is drawn once before the film is shown; a failure there, or a lost
+  // context, takes the visitor one level down on a fresh canvas. Levels only go down, so there is no loop.
+  // Loss while the film runs: one restore. A second one soon after, or no restore: one level down.
+  const warm = () => {
+    if (gl.isContextLost()) return false;
+    gl.getError();
+    gl.viewport(0, 0, W, H); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, pics); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, textTex);
+    gl.useProgram(pNight.p); gl.bindVertexArray(empty); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (pDust) { gl.useProgram(pDust.p); gl.bindVertexArray(dust); gl.drawArraysInstanced(gl.TRIANGLES, 0, 3, 1); }
+    for (const prog of [pPane, pPiece]) { gl.useProgram(prog.p); gl.uniform1i(prog.u.uPics, 0); gl.bindVertexArray(vao); gl.drawElements(gl.TRIANGLES, 3, gl.UNSIGNED_SHORT, 0); }
+    gl.useProgram(pText.p); gl.uniform1i(pText.u.uText, 1); gl.bindVertexArray(labels[0].vao); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.bindVertexArray(null); gl.clear(gl.COLOR_BUFFER_BIT);
+    const ok = gl.getError() === gl.NO_ERROR && !gl.isContextLost();         // getError waits for the graphics card
+    dirty = true; return ok;
+  };
+  const forget = () => { pics = textTex = vao = dust = null; labels = []; phone = null; vh = 0; first = undefined; };   // nothing from an old context is any use
+  const fresh = () => {
+    const old = canvas, gone = gl; canvas = old.cloneNode(false); canvas.classList.remove('ready', 'swap'); old.replaceWith(canvas);
+    old.removeEventListener('webglcontextlost', onLost); old.removeEventListener('webglcontextrestored', onRestored);
+    gone?.getExtension('WEBGL_lose_context')?.loseContext(); gl = null; box = null; forget(); watch(); listen();
+  };
+  // where the visitor is, on a page without the film: their project, the prices, or the section they were reading
+  const flat = () => {
+    const was = kept, y = scrollY; clearTimeout(giveUp); plain(); tellLevel();
+    gl?.getExtension('WEBGL_lose_context')?.loseContext(); forget(); watcher?.disconnect(); gl = null;   // the photos still on their way stop here
+    if (!was || y < 2) return;
+    const m = was[0].match(/^(?:go|hit|break|read)(\d)$/);
+    if (was[0][0] === '#') go_(place(was)); else if (was[0] === 'end' || /^(home|heal|pane)$/.test(was[0])) go_(at('#prices'));
+    else if (m) { const li = document.querySelectorAll('#projects li')[+m[1]]; go_(top_(li) - 76); } else go_(0);
+  };
+  // build the film at this level on the canvas that is there; false = it does not work here
+  const boot = () => {
+    try {
+      if (!context()) return null;
+      programs(); lost = false; if (!widths || !began) return true;
+      layout(); if (!warm()) return false; tellLevel(); return true;
+    } catch (e) { return false; }
+  };
+  const lower = remember => {
+    const was = held ? kept : null; clearTimeout(giveUp); lastLoss = -1e9;   // the next level gets its own restore
+    for (;;) {
+      level--; if (level < 0) level = 0;
+      // no context at all (null) is not the shaders' fault and is not remembered
+      if (remember) LEVELS.keep(level);
+      if (!level) { flat(); return; }
+      fresh(); const ok = boot();
+      if (ok) { if (was && widths && began) go_(place(was)); return; }
+      remember = ok !== null;
+    }
+  };
+  let giveUp = 0, lastLoss = -1e9, losses = 0, shownAt = -1e9;
+  const onLost = e => {
+    if (e.target !== canvas || root.classList.contains('nogl')) return;
+    e.preventDefault(); const loading = !canvas.classList.contains('ready');
+    lost = true; pics = null; first = undefined; canvas.classList.remove('ready'); visit.classList.remove('on'); facts.classList.remove('on');   // never an empty canvas over the words; the fence died with the context
+    // iOS takes the context from a page in the background and gives it back: that is nobody's failure
+    if (!document.hidden && performance.now() - shownAt > 2000) {
+      if (loading || performance.now() - lastLoss < 60000 || ++losses > 3) { setTimeout(() => lower(true)); return; }
+      lastLoss = performance.now();
+    }
     patience_();
-  });
-  // four seconds without the graphics card give the plain page, counted only in front of the visitor:
-  // iOS takes the context from a page in the background and gives it back when you return
+  };
+  // three seconds without the graphics card, counted only in front of the visitor: one level down
   const patience_ = () => {
     clearTimeout(giveUp); if (!lost || document.hidden || root.classList.contains('nogl')) return;
-    giveUp = setTimeout(() => { const was = kept; root.classList.add('nogl'); film_.style.height = ''; gallery(); go_(was && was[0][0] === '#' ? place(was) : 0); }, 4000);
+    giveUp = setTimeout(() => lower(true), 3000);
   };
-  document.addEventListener('visibilitychange', patience_);
-  canvas.addEventListener('webglcontextrestored', () => {
-    clearTimeout(giveUp); const fell = root.classList.contains('nogl');
-    // if the page was shown without the film and the visitor has read on into it, that is their place now
-    const here = fell && mark(), was = here && here[0][0] === '#' ? here : kept; root.classList.remove('nogl');
-    pics = textTex = vao = dust = null; labels = []; phone = null; vh = 0; lost = false;   // nothing from the old context is any use
-    try { programs(); layout(); } catch (e) { console.error(e); plain(); return; }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) shownAt = performance.now(); patience_(); });
+  const onRestored = e => {
+    if (e.target !== canvas || root.classList.contains('nogl')) return;
+    clearTimeout(giveUp); const was = kept; forget(); lost = false;
+    const ok = boot(); if (!ok) { lower(ok !== null); return; }
     if (was && widths) go_(place(was));
-  });
+  };
+  const listen = () => { canvas.addEventListener('webglcontextlost', onLost); canvas.addEventListener('webglcontextrestored', onRestored); };
+  listen(); watch();
 
   function frame(now) {
     requestAnimationFrame(frame);
@@ -1651,11 +1840,16 @@ const pacer = touch => {
   const measure = () => { widths = WORDS.map(p => [wide(p.name, '600 100px Unbounded'), wide(p.line, '500 100px Manrope')]); };
   const start = () => {
     if (began || window.filmOff) return; began = true;
-    try { measure(); layout(); } catch (e) { console.error(e); plain(); return; }
+    let ok = false;
+    try { measure(); layout(); ok = warm(); } catch (e) { /* the next level down */ }
+    if (ok) tellLevel(); else lower(true);
+    if (window.filmOff) return;
     T.y = clamp(scrollY, 0, T.total); requestAnimationFrame(frame);
     // after the load event, so the browser's own jump to a #fragment is over
     const come = () => setTimeout(arrive); if (document.readyState === 'complete') come(); else addEventListener('load', come, { once: true });
   };
+  // compile now, not after the fonts: a failure is then met as early as it can be
+  try { programs(); } catch (e) { lower(true); if (window.filmOff) return; }
   const fonts = Promise.allSettled([document.fonts.load('600 100px Unbounded', 'abc'), document.fonts.load('500 100px Manrope', 'abc')]);
   const patience = setTimeout(start, 4000);
   fonts.then(() => {
@@ -1670,7 +1864,7 @@ const pacer = touch => {
     const parts = P.parts.map(p => p.solid.find(f => f.n[2] > .9).v.map(v => project(v3.add(p.pos, quat.rot(p.q, v3.sub(v, p.c))))));
     const r = visit.getBoundingClientRect(), link = visit.classList.contains('on') ? [r.left, r.top, r.right, r.bottom] : null;
     return { name, parts, link, left: P.left };
-  }, T, jump: goTo, time: n => { const a = performance.now(), px = new Uint8Array(4); for (let i = 0; i < n; i++) draw(3 + i / 60); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return (performance.now() - a) / n; }, draw: (pct, t = 3) => { T.y = pct * T.total; draw(t); }, get ready() { return !!names && shown === names.length; }, get pace() { return pace; }, get f() { return F; }, get s() { return scene; } };
+  }, T, jump: goTo, set bare(v) { bare = v; }, get level() { return level; }, get gl() { return gl; }, time: n => { const a = performance.now(), px = new Uint8Array(4); for (let i = 0; i < n; i++) draw(3 + i / 60); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return (performance.now() - a) / n; }, draw: (pct, t = 3) => { T.y = pct * T.total; draw(t); return canvas; }, get ready() { return !!names && shown === names.length; }, get pace() { return pace; }, get f() { return F; }, get s() { return scene; } };
 })();
 
 // ─────────────────────────────────────────────────────────────
