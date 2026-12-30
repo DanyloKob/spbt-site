@@ -95,6 +95,17 @@ header nav{display:flex;gap:clamp(18px,2.4vw,36px);margin-left:auto}
 .inside .brand{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 header nav a{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:6px;transition:text-decoration-color .2s}
 @media (hover:hover){header nav a:hover{text-decoration-color:var(--seam)}}
+/* film on or off (5-render.js) */
+#motion{margin-left:auto;margin-right:clamp(18px,2.4vw,36px);min-height:44px;padding:8px 16px;border-color:rgba(170,235,200,.6);background:rgba(4,12,9,.82);color:var(--text);font:500 15px/1.3 Manrope,sans-serif;transition:transform .16s cubic-bezier(.23,1,.32,1),opacity .2s,background-color .2s,border-color .2s}
+#motion+nav{margin-left:0}
+#motion.on{padding-inline:8px;margin-right:clamp(10px,1.7vw,28px);border-color:transparent;background:rgba(5,8,7,.78);color:var(--soft);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:var(--line);text-shadow:0 0 8px var(--night),0 0 3px var(--night)}
+@media (hover:hover){#motion:hover{background:rgba(31,84,57,.78);border-color:var(--seam)}#motion.on:hover{background:rgba(5,8,7,.78);border-color:transparent;text-decoration-color:var(--seam)}}
+/* below the film: away, still there for the keyboard */
+.past #motion:not(:focus-visible){opacity:0;pointer-events:none}
+.past #motion:focus-visible{background:var(--night)}
+/* narrow: under the row, the header keeps its height */
+@media (max-width:760px){#motion{position:absolute;left:var(--side);top:calc(100% - 10px);margin:0}#motion.on{margin:0 0 0 -8px}#motion+nav{margin-left:auto}}
+.nogl #motion{display:none}
 #visit{position:fixed;z-index:2;left:0;top:0;padding:10px 0;font-size:17px;line-height:24px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:var(--line);opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility 0s .25s}
 #visit.on{opacity:1;visibility:visible;transition-delay:0s}
 @media (hover:hover){#visit:hover{text-decoration-color:var(--seam)}}
@@ -149,7 +160,7 @@ h2{margin:0;font:600 clamp(32px,5.4vw,76px)/1.04 Unbounded,sans-serif;letter-spa
 #work dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 20px}
 #work dt{color:var(--soft)}
 #work dd{margin:0;max-width:60ch;text-wrap:pretty}
-/* effects (7-words.js). Without the script or with reduced motion none of this changes anything */
+/* effects (7-words.js). Without the script or when calm none of this changes anything */
 .rows>li{position:relative;transition:background-color .2s var(--ease)}
 .rows>li>.edge{position:absolute;left:0;right:0;top:-1px;height:3px;overflow:hidden;pointer-events:none}
 .edge>i{position:absolute;left:0;top:0;width:260px;height:3px;background:linear-gradient(90deg,transparent,#8df0b8 60%,#fff);opacity:0}
@@ -211,10 +222,6 @@ footer b{font-weight:inherit;white-space:nowrap}
   .direct{margin:-24px 0 0}
   .send button{flex:1 1 auto}
 }
-@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}
-  canvas,canvas.swap{transition:opacity .2s linear!important}
-  canvas.ready.swap{opacity:.3}
-}
 /* the narrowest phones: brand and menu need their own room */
 @media (max-width:359px){header{gap:12px;padding-inline:14px}header nav{gap:14px;font-size:15px}}
 /* page zoom at 200 % on a phone leaves about 200 px: the menu takes its own line, the prices shrink */
@@ -260,6 +267,11 @@ footer b{font-weight:inherit;white-space:nowrap}
 .shots img{width:100%;height:auto}
 .shots figure{margin:0}
 .shots figcaption{margin-top:8px}
+</style>
+<style id="calm" media="(prefers-reduced-motion:reduce)">
+*{transition-duration:.01s!important}
+canvas,canvas.swap{transition:opacity .2s linear!important}
+canvas.ready.swap{opacity:.3}
 </style>
 <noscript><style>
 /* no script: the same page as without WebGL (the rules are those above, without .nogl), the address instead of the form */
@@ -412,7 +424,7 @@ body::before{content:"";position:fixed;z-index:-1;left:0;top:0;width:100%;height
       });
     } catch (e) { /* the script with the pictures did not run */ }
   });
-  window.plain = () => { window.filmOff = true; document.documentElement.classList.add('nogl'); document.querySelector('#film').style.height = ''; gallery(); };
+  window.plain = () => { window.filmOff = true; document.documentElement.classList.add('nogl'); document.querySelector('#film').style.height = ''; window.motionCheck?.(); gallery(); };
   // only errors of this page: one thrown by a browser extension must not take the film away
   addEventListener('error', e => { if (!up() && (e.filename || '').split('#')[0] === location.href.split('#')[0]) plain(); });
   // and if after 12 s in front of the visitor there is still no frame
@@ -1387,6 +1399,31 @@ const LEVELS = (() => {
 })();
 
 // ─────────────────────────────────────────────────────────────
+// CALM OR MOVING: the system decides unless the visitor turned the film on (kept). ?motion=on|off keeps nothing.
+// ─────────────────────────────────────────────────────────────
+const MOTION = (() => {
+  const KEY = 'film-motion', system = matchMedia('(prefers-reduced-motion: reduce)'), q = new URLSearchParams(location.search).get('motion');
+  const forced = /^(on|off)$/.test(q) ? q : null, css = document.querySelector('#calm'), heard = [];
+  let choice = forced, calm;
+  if (!forced) try { if (localStorage.getItem(KEY) === 'on') choice = 'on'; } catch (e) { }
+  const update = () => {
+    calm = window.filmOff || !choice ? system.matches : choice === 'off';
+    css.media = calm ? 'all' : 'not all';   // without the script the sheet's own query works
+    heard.forEach(f => f());
+  };
+  update(); system.addEventListener('change', update); window.motionCheck = update;
+  return {
+    get matches() { return calm; }, get asked() { return system.matches; },
+    watch: f => heard.push(f),
+    turn(on) {
+      choice = on ? 'on' : null;
+      if (!forced) try { if (on) localStorage.setItem(KEY, 'on'); else localStorage.removeItem(KEY); } catch (e) { }
+      update();
+    },
+  };
+})();
+
+// ─────────────────────────────────────────────────────────────
 // DRAWING. Night → dust → glass from far to near → names. One pass, one canvas.
 // Stops completely while you read the rest of the page.
 // ─────────────────────────────────────────────────────────────
@@ -1399,7 +1436,7 @@ const LEVELS = (() => {
   // no graphics card at all is not remembered: WebGL can be back a minute later
   while (level && !context()) level--;
   if (!level) { plain(); tellLevel(); return; }
-  const Q = new URLSearchParams(location.search), debug = Q.has('debug'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const Q = new URLSearchParams(location.search), debug = Q.has('debug'), calm = MOTION;
   // a finger, not a mouse; handset: a phone, however it is held
   const touch = matchMedia('(pointer: coarse)').matches, handset = touch && Math.min(screen.width, screen.height) < 500;
 
@@ -1800,6 +1837,18 @@ const LEVELS = (() => {
   const listen = () => { canvas.addEventListener('webglcontextlost', onLost); canvas.addEventListener('webglcontextrestored', onRestored); };
   listen(); watch();
 
+  // the button, for a system that asks for less motion; a switch keeps the scroll where it is
+  const knob = document.createElement('button'), nav = document.querySelector('header nav'); knob.type = 'button'; knob.id = 'motion';
+  let wasCalm = calm.matches, swapping = 0;
+  const offer = () => {
+    knob.textContent = calm.matches ? 'Motion is off. Play the film' : 'Turn motion off'; knob.classList.toggle('on', !calm.matches);
+    if (!calm.asked || window.filmOff) knob.remove(); else if (!knob.isConnected) nav.before(knob);
+    if (wasCalm === calm.matches) return; wasCalm = calm.matches;
+    clearTimeout(swapping); canvas.classList.remove('swap'); par = [0, 0]; T.y = stillAt = clamp(scrollY, 0, T.total); under = -1; dirty = true;
+  };
+  knob.addEventListener('click', () => calm.turn(calm.matches));
+  calm.watch(offer); offer();
+
   function frame(now) {
     requestAnimationFrame(frame);
     if (lost || window.filmOff) return;
@@ -1811,7 +1860,7 @@ const LEVELS = (() => {
     root.classList.toggle('inside', scrollY > vh * .12); root.classList.toggle('past', scrollY > T.total);
     if (calm.matches) {            // reduced motion: calm stills that cross-fade, no flying glass
       const stops = [0, ...PROJECTS.flatMap((p, i) => (shown_(p) ? [-1, ...shots_(p)].map(j => still_(p, j)) : [.12]).map(k => T.at['read' + i][0] + T.at['read' + i][1] * k)), T.total], near = stops.reduce((a, b) => Math.abs(b - y) < Math.abs(a - y) ? b : a);
-      if (near !== stillAt && !canvas.classList.contains('swap')) { canvas.classList.add('swap'); setTimeout(() => { stillAt = T.y = near; dirty = true; canvas.classList.remove('swap'); }, 180); }
+      if (near !== stillAt && !canvas.classList.contains('swap')) { canvas.classList.add('swap'); swapping = setTimeout(() => { stillAt = T.y = near; dirty = true; canvas.classList.remove('swap'); }, 180); }
     } else {
       // a mouse wheel jumps 100 px at a time; this only rounds the corners (~70 ms)
       T.y += (y - T.y) * (1 - Math.exp(-dt / .07)); if (Math.abs(y - T.y) < .05) T.y = y;
@@ -1898,12 +1947,12 @@ const LEVELS = (() => {
 // ─────────────────────────────────────────────────────────────
 // THE WORDS AFTER THE GLASS. Two effects, each once, on the way down:
 // a heading joins from slivers of glass, a row's edge is cut and a light runs along it.
-// The text is never hidden. No script or reduced motion: the finished page.
+// The text is never hidden. No script or calm (47-motion.js): the finished page.
 // ?fx=off switches them off (for timing).
 // ─────────────────────────────────────────────────────────────
 {
   const fx = new URLSearchParams(location.search).get('fx');
-  if (fx !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (fx !== 'off') {
     const out = 'cubic-bezier(.23,1,.32,1)';
 
     // the heading in seven slanted slivers (they overlap by a hair, so no seam shows as they meet), each a little out of place, that close into one
@@ -1937,15 +1986,24 @@ const LEVELS = (() => {
         else { clearTimeout(clear); cutRow(t, group++ * 70); clear = setTimeout(() => { group = 0; }, 100); }
       }
     }, { rootMargin: '0px 0px -8% 0px' });
+    let live = false;
     const start = () => {
+      if (!live) return;
       for (const li of document.querySelectorAll('.more .rows>li')) {
+        if (li.querySelector(':scope>.edge')) continue;
         const edge = document.createElement('span'); edge.className = 'edge'; edge.setAttribute('aria-hidden', 'true'); edge.append(document.createElement('i')); li.prepend(edge);
         if (!li.closest('#order')) li.classList.add('cut');
         seen.observe(li);
       }
       for (const h of document.querySelectorAll('.more h2')) seen.observe(h);
     };
-    document.fonts.ready.then(start);
+    const stop = () => {
+      seen.disconnect();
+      for (const e of document.querySelectorAll('.more .edge,.more .sliver')) e.remove();
+      for (const e of document.querySelectorAll('.more .cut,.more .shard')) e.classList.remove('cut', 'shard');
+    };
+    const follow = () => { if (live === !MOTION.matches) return; live = !live; if (live) document.fonts.ready.then(start); else stop(); };
+    MOTION.watch(follow); follow();
   }
 }
 
