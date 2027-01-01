@@ -1,6 +1,8 @@
 # bytaiyo
 
-> bytaiyo (formerly SPBT): Discord bots, websites, games and 3D, built to order. One page in English: https://spbt.pp.ua/
+> bytaiyo (formerly SPBT): Discord bots, websites, games and 3D, built to order. One page in English: https://bytaiyo.dev/
+
+Owner: Taiyo Asano, https://bytaiyo.dev/taiyo/
 
 ## Projects
 
@@ -26,4 +28,4 @@ A guide, not an invoice. You get the exact figure before we start.
 - [Discord](https://discord.com/users/1081494299205705738)
 - [Discord server](https://discord.com/invite/b8QpW8W6fR)
 - [Telegram](https://t.me/iamtaiyo)
-- Email and a request form: https://spbt.pp.ua/#contact
+- Email and a request form: https://bytaiyo.dev/#contact
