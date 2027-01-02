@@ -2,7 +2,7 @@
 
 > bytaiyo (formerly SPBT): Discord bots, websites, games and 3D, built to order. One page in English: https://bytaiyo.dev/
 
-Owner: Taiyo Asano, https://bytaiyo.dev/taiyo/
+Owner: Taiyo, https://bytaiyo.dev/taiyo/
 
 ## Projects
 
